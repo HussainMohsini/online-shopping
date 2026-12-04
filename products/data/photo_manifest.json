@@ -1,0 +1,970 @@
+{
+ "types": {
+  "Smartphone": {
+   "file": "smartphone.jpg",
+   "title": "Blackview A60 Smartphone Android mobile phone front face logged in screen.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blackview_A60_Smartphone_Android_mobile_phone_front_face_logged_in_screen.jpg",
+   "artist": "Acabashi",
+   "license": "CC BY-SA 4.0"
+  },
+  "Phone Case": {
+   "file": "phone-case.jpg",
+   "title": "Mobile phone case.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mobile_phone_case.jpg",
+   "artist": "Tiia Monto",
+   "license": "CC BY-SA 4.0"
+  },
+  "Screen Protector": {
+   "file": "screen-protector.jpg",
+   "title": "Stylish Bodyguard - Flickr - dantekgeek.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Stylish_Bodyguard_-_Flickr_-_dantekgeek.jpg",
+   "artist": "Dan Lurie from Berkeley",
+   "license": "CC BY-SA 2.0"
+  },
+  "Power Bank": {
+   "file": "power-bank.jpg",
+   "title": "Portable power bank.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Portable_power_bank.jpg",
+   "artist": "Santeri Viinamäki",
+   "license": "CC BY-SA 4.0"
+  },
+  "Wall Charger": {
+   "file": "wall-charger.jpg",
+   "title": "Wall-Wart-AC-Adapter.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Wall-Wart-AC-Adapter.jpg",
+   "artist": "Evan-Amos",
+   "license": "Public domain"
+  },
+  "Wireless Charger": {
+   "file": "wireless-charger.jpg",
+   "title": "MagSafe and USB-C Cable Charger for iPhone.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:MagSafe_and_USB-C_Cable_Charger_for_iPhone.jpg",
+   "artist": "James Tamim",
+   "license": "CC BY-SA 4.0"
+  },
+  "Phone Stand": {
+   "file": "phone-stand.jpg",
+   "title": "Souvenir. The phone stand. The Obelisk to the Hero City of Leningrad.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Souvenir._The_phone_stand._The_Obelisk_to_the_Hero_City_of_Leningrad.jpg",
+   "artist": "Walter-Walter T.T.",
+   "license": "CC0"
+  },
+  "Selfie Stick": {
+   "file": "selfie-stick.jpg",
+   "title": "Axe selfie stage of Utubering 2017 in Prague.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Axe_selfie_stage_of_Utubering_2017_in_Prague.jpg",
+   "artist": "Jiří Sedláček",
+   "license": "CC BY-SA 4.0"
+  },
+  "Laptop": {
+   "file": "laptop.jpg",
+   "title": "IBM Thinkpad R51.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:IBM_Thinkpad_R51.jpg",
+   "artist": "André Karwath aka Aka",
+   "license": "CC BY-SA 4.0"
+  },
+  "Wireless Mouse": {
+   "file": "wireless-mouse.jpg",
+   "title": "A black wireless computer mouse.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_black_wireless_computer_mouse.jpg",
+   "artist": "Pixloom",
+   "license": "CC BY-SA 4.0"
+  },
+  "Keyboard": {
+   "file": "keyboard.jpg",
+   "title": "Razer Ornata Chroma keyboard-top PNr°0463.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Razer_Ornata_Chroma_keyboard-top_PNr%C2%B00463.jpg",
+   "artist": "D-Kuru",
+   "license": "CC BY-SA 3.0 at"
+  },
+  "Monitor": {
+   "file": "monitor.jpg",
+   "title": "Computer display, Rostov-on-Don, Russia.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Computer_display,_Rostov-on-Don,_Russia.jpg",
+   "artist": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0"
+  },
+  "USB Flash Drive": {
+   "file": "usb-flash-drive.jpg",
+   "title": "2023 Pendrive'y Verbatim Store ‘n’ Click 16 GB (1).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_Pendrive%27y_Verbatim_Store_%E2%80%98n%E2%80%99_Click_16_GB_(1).jpg",
+   "artist": "Jacek Halicki",
+   "license": "CC BY-SA 4.0"
+  },
+  "External Hard Drive": {
+   "file": "external-hard-drive.jpg",
+   "title": "Toshiba 1 TB External USB Hard Drive.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Toshiba_1_TB_External_USB_Hard_Drive.jpg",
+   "artist": "Editor182 (talk)",
+   "license": "Public domain"
+  },
+  "Laptop Stand": {
+   "file": "laptop-stand.jpg",
+   "title": "Laptop stand.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Laptop_stand.jpg",
+   "artist": "Solijon Solayev",
+   "license": "CC BY-SA 4.0"
+  },
+  "Webcam": {
+   "file": "webcam.jpg",
+   "title": "Webcam 01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Webcam_01.jpg",
+   "artist": "Pmwiki1",
+   "license": "CC0"
+  },
+  "Wireless Headphones": {
+   "file": "wireless-headphones.jpg",
+   "title": "Bose QuietComfort 25 Acoustic Noise Cancelling Headphones with Carry Case.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bose_QuietComfort_25_Acoustic_Noise_Cancelling_Headphones_with_Carry_Case.jpg",
+   "artist": "Florian Fuchs",
+   "license": "CC BY-SA 3.0"
+  },
+  "Earbuds": {
+   "file": "earbuds.jpg",
+   "title": "Earphones BW 2011-12-10 15-49-08.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Earphones_BW_2011-12-10_15-49-08.JPG",
+   "artist": "Berthold Werner",
+   "license": "CC BY-SA 3.0"
+  },
+  "Bluetooth Speaker": {
+   "file": "bluetooth-speaker.jpg",
+   "title": "JBL Flip 3 bluetooth speaker (DSCF2653).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:JBL_Flip_3_bluetooth_speaker_(DSCF2653).jpg",
+   "artist": "Trougnouf",
+   "license": "CC BY 4.0"
+  },
+  "Soundbar": {
+   "file": "soundbar.jpg",
+   "title": "SAMSUNG SOUNDBAR HW-J250 (2).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:SAMSUNG_SOUNDBAR_HW-J250_(2).jpg",
+   "artist": "Dinkun Chen",
+   "license": "CC BY-SA 4.0"
+  },
+  "Studio Microphone": {
+   "file": "studio-microphone.jpg",
+   "title": "AKG C214 Condenser microphone.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:AKG_C214_Condenser_microphone.jpg",
+   "artist": "Lucasbosch",
+   "license": "CC BY-SA 3.0"
+  },
+  "Gaming Headset": {
+   "file": "gaming-headset.jpg",
+   "title": "Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.3.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.3.jpg",
+   "artist": "www.digitalpush.net",
+   "license": "CC BY 4.0"
+  },
+  "Portable Radio": {
+   "file": "portable-radio.jpg",
+   "title": "TCM 216080 portable radio receiver-1233.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:TCM_216080_portable_radio_receiver-1233.jpg",
+   "artist": "Raimond Spekking",
+   "license": "CC BY-SA 4.0"
+  },
+  "Car Speaker": {
+   "file": "car-speaker.jpg",
+   "title": "Infinity Reference 6022si 6.5inch car speaker top view.jpeg",
+   "page": "https://commons.wikimedia.org/wiki/File:Infinity_Reference_6022si_6.5inch_car_speaker_top_view.jpeg",
+   "artist": "Zuzu",
+   "license": "CC BY-SA 3.0"
+  },
+  "T-Shirt": {
+   "file": "t-shirt.jpg",
+   "title": "BlueIEditShirt-plainBackground.jpeg",
+   "page": "https://commons.wikimedia.org/wiki/File:BlueIEditShirt-plainBackground.jpeg",
+   "artist": "Daniel Furon under contract for the Wikimedia Foundation",
+   "license": "CC BY-SA 3.0"
+  },
+  "Polo Shirt": {
+   "file": "polo-shirt.jpg",
+   "title": "Vintage 90's Lacoste Polo Shirt.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Vintage_90%27s_Lacoste_Polo_Shirt.jpg",
+   "artist": "Quercus acuta",
+   "license": "CC BY-SA 4.0"
+  },
+  "Jeans": {
+   "file": "jeans.jpg",
+   "title": "501xx-back.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:501xx-back.jpg",
+   "artist": "Tokunori",
+   "license": "CC BY-SA 4.0"
+  },
+  "Perahan Tunban Set": {
+   "file": "perahan-tunban-set.jpg",
+   "title": "Kurta traditional front sandalwood buttons.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kurta_traditional_front_sandalwood_buttons.jpg",
+   "artist": "Fowler&amp;fowler at English Wikipedia",
+   "license": "Public domain"
+  },
+  "Winter Jacket": {
+   "file": "winter-jacket.jpg",
+   "title": "Polo Ralph Lauren winter jacket, red and black plaid.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Polo_Ralph_Lauren_winter_jacket,_red_and_black_plaid.jpg",
+   "artist": "Menswear Market",
+   "license": "CC BY 2.0"
+  },
+  "Hooded Sweatshirt": {
+   "file": "hooded-sweatshirt.jpg",
+   "title": "Hoodie m7agar.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hoodie_m7agar.jpg",
+   "artist": "YoussefTahoun",
+   "license": "CC0"
+  },
+  "Dress Shirt": {
+   "file": "dress-shirt.jpg",
+   "title": "Camisade puño doble.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Camisade_pu%C3%B1o_doble.jpg",
+   "artist": "Incal",
+   "license": "CC BY-SA 3.0"
+  },
+  "Waistcoat": {
+   "file": "waistcoat.jpg",
+   "title": "Waistcoat in pakistan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Waistcoat_in_pakistan.jpg",
+   "artist": "Jibranpcc",
+   "license": "CC BY-SA 4.0"
+  },
+  "Dress": {
+   "file": "dress.jpg",
+   "title": "Dress with circle skirt in the wind - pose 2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dress_with_circle_skirt_in_the_wind_-_pose_2.jpg",
+   "artist": "Tobias ToMar Maier",
+   "license": "CC BY-SA 3.0"
+  },
+  "Silk Scarf": {
+   "file": "silk-scarf.jpg",
+   "title": "173 Toqi Zargaron, el basar dels joiers (Bukharà), mocadors.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:173_Toqi_Zargaron,_el_basar_dels_joiers_(Bukhar%C3%A0),_mocadors.jpg",
+   "artist": "Enric",
+   "license": "CC BY-SA 4.0"
+  },
+  "Blouse": {
+   "file": "blouse.jpg",
+   "title": "Blouse (ST653 2 02) - Kostuum - Bloeze - MoMu Antwerp.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blouse_(ST653_2_02)_-_Kostuum_-_Bloeze_-_MoMu_Antwerp.jpg",
+   "artist": "",
+   "license": "CC BY-SA 4.0"
+  },
+  "Maxi Skirt": {
+   "file": "maxi-skirt.jpg",
+   "title": "Long-Skirt (Flare-Maxi-Type).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Long-Skirt_(Flare-Maxi-Type).jpg",
+   "artist": "芹丘智美",
+   "license": "CC BY-SA 4.0"
+  },
+  "Cardigan": {
+   "file": "cardigan.jpg",
+   "title": "Cardigan, sweater.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Cardigan,_sweater.JPG",
+   "artist": "Rovdyr",
+   "license": "CC BY 2.5"
+  },
+  "Embroidered Kameez": {
+   "file": "embroidered-kameez.jpg",
+   "title": "Shalwar kameez (1710606).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Shalwar_kameez_(1710606).jpg",
+   "artist": "AddictionBazaar",
+   "license": "CC0"
+  },
+  "Winter Coat": {
+   "file": "winter-coat.jpg",
+   "title": "Polo Ralph Lauren winter coat jacket.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Polo_Ralph_Lauren_winter_coat_jacket.jpg",
+   "artist": "Menswear Market",
+   "license": "CC BY 2.0"
+  },
+  "Pashmina Shawl": {
+   "file": "pashmina-shawl.jpg",
+   "title": "Pashmina scarf with woven elephant design 02.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pashmina_scarf_with_woven_elephant_design_02.jpg",
+   "artist": "Kritzolina",
+   "license": "CC BY-SA 4.0"
+  },
+  "Running Shoes": {
+   "file": "running-shoes.jpg",
+   "title": "Mizuno Wave Ibuki 2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mizuno_Wave_Ibuki_2.jpg",
+   "artist": "Petar Milošević",
+   "license": "CC BY-SA 4.0"
+  },
+  "Leather Sandals": {
+   "file": "leather-sandals.jpg",
+   "title": "A sandals made in north.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_sandals_made_in_north.jpg",
+   "artist": "Hasslaebetch",
+   "license": "CC BY-SA 4.0"
+  },
+  "Casual Sneakers": {
+   "file": "casual-sneakers.jpg",
+   "title": "Reebok Royal Glide Ripple Clip shoe.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Reebok_Royal_Glide_Ripple_Clip_shoe.jpg",
+   "artist": "Petar Milošević",
+   "license": "CC BY-SA 4.0"
+  },
+  "Leather Boots": {
+   "file": "leather-boots.jpg",
+   "title": "Leather Goodyear welt example.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Leather_Goodyear_welt_example.jpg",
+   "artist": "Best For My Feet",
+   "license": "CC BY-SA 4.0"
+  },
+  "Formal Shoes": {
+   "file": "formal-shoes.jpg",
+   "title": "Pristine abandoned dress shoes, Rovisco Pais Avenue, Lisbon, Portugal julesvernex2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pristine_abandoned_dress_shoes,_Rovisco_Pais_Avenue,_Lisbon,_Portugal_julesvernex2.jpg",
+   "artist": "Jules Verne Times Two",
+   "license": "CC BY-SA 4.0"
+  },
+  "House Slippers": {
+   "file": "house-slippers.jpg",
+   "title": "2023 Kapcie.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_Kapcie.jpg",
+   "artist": "Jacek Halicki",
+   "license": "CC BY-SA 4.0"
+  },
+  "Sports Sandals": {
+   "file": "sports-sandals.jpg",
+   "title": "A simple sandals in the office.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_simple_sandals_in_the_office.jpg",
+   "artist": "Peachyeung316",
+   "license": "CC BY-SA 4.0"
+  },
+  "Kids School Shoes": {
+   "file": "kids-school-shoes.jpg",
+   "title": "Clarks Daisy Talk girls Mary Jane shoes.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Clarks_Daisy_Talk_girls_Mary_Jane_shoes.jpg",
+   "artist": "Blakegripling ph",
+   "license": "CC0"
+  },
+  "Cooking Pot Set": {
+   "file": "cooking-pot-set.jpg",
+   "title": "Pot (IMG 0261).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pot_(IMG_0261).jpg",
+   "artist": "Matti Blume",
+   "license": "CC BY-SA 4.0"
+  },
+  "Pressure Cooker": {
+   "file": "pressure-cooker.jpg",
+   "title": "Pressure cooker - Hawkins, Contura Model - 3 litres - 4.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pressure_cooker_-_Hawkins,_Contura_Model_-_3_litres_-_4.jpg",
+   "artist": "Cantons-de-l'Est",
+   "license": "CC BY-SA 4.0"
+  },
+  "Non-stick Frying Pan": {
+   "file": "non-stick-frying-pan.jpg",
+   "title": "Frying pan with black handle.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Frying_pan_with_black_handle.jpg",
+   "artist": "User:Lcarsdata",
+   "license": "CC BY-SA 3.0"
+  },
+  "Tea Kettle": {
+   "file": "tea-kettle.jpg",
+   "title": "Alessi Tea Kettle.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Alessi_Tea_Kettle.jpg",
+   "artist": "Didriks",
+   "license": "CC BY 2.0"
+  },
+  "Dinner Set": {
+   "file": "dinner-set.jpg",
+   "title": "Fiesta Classic Set in Meadow.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Fiesta_Classic_Set_in_Meadow.jpg",
+   "artist": "The Marmot",
+   "license": "CC BY 2.0"
+  },
+  "Thermos Flask": {
+   "file": "thermos-flask.jpg",
+   "title": "Термос (1).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B5%D1%80%D0%BC%D0%BE%D1%81_(1).jpg",
+   "artist": "Schekinov Alexey Victorovich",
+   "license": "CC BY-SA 4.0"
+  },
+  "Blender": {
+   "file": "blender.jpg",
+   "title": "A table-top mixer-grinder or mixie.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_table-top_mixer-grinder_or_mixie.jpg",
+   "artist": "Vimkay",
+   "license": "CC BY-SA 4.0"
+  },
+  "Rice Cooker": {
+   "file": "rice-cooker.jpg",
+   "title": "Rival Rice Cooker.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Rival_Rice_Cooker.jpg",
+   "artist": "Jugo Yokomizo",
+   "license": "CC BY-SA 4.0"
+  },
+  "Dining Chair": {
+   "file": "dining-chair.jpg",
+   "title": "Wooden Windsor Style Dining Chair - DPLA - e4d2f0c543621da50fd8071404c4b28c (page 4).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Wooden_Windsor_Style_Dining_Chair_-_DPLA_-_e4d2f0c543621da50fd8071404c4b28c_(page_4).jpg",
+   "artist": "",
+   "license": "Public domain"
+  },
+  "Office Chair": {
+   "file": "office-chair.jpg",
+   "title": "Office chair lumbal support.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Office_chair_lumbal_support.jpg",
+   "artist": "Buteo",
+   "license": "CC BY-SA 3.0 de"
+  },
+  "Wooden Table": {
+   "file": "wooden-table.jpg",
+   "title": "Dining table brown.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dining_table_brown.jpg",
+   "artist": "Vaibhavratnaparkhi",
+   "license": "CC BY-SA 4.0"
+  },
+  "Bookshelf": {
+   "file": "bookshelf.jpg",
+   "title": "Part of a bookshelf containing books by ancient philosophers (1.1).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Part_of_a_bookshelf_containing_books_by_ancient_philosophers_(1.1).jpg",
+   "artist": "Roman Eisele",
+   "license": "CC BY-SA 4.0"
+  },
+  "Armchair": {
+   "file": "armchair.jpg",
+   "title": "Yellow upholstered armchair in IKEA Torp Uddevalla.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yellow_upholstered_armchair_in_IKEA_Torp_Uddevalla.jpg",
+   "artist": "W.carter",
+   "license": "CC0"
+  },
+  "Bed Frame": {
+   "file": "bed-frame.jpg",
+   "title": "Product 965 size.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Product_965_size.jpg",
+   "artist": "Oliver125",
+   "license": "CC BY-SA 4.0"
+  },
+  "Wardrobe": {
+   "file": "wardrobe.jpg",
+   "title": "Canopy bed and wardrobes in Khan Pool Suite at Amantaka luxury Resort & Hotel in Luang Prabang Laos.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_and_wardrobes_in_Khan_Pool_Suite_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+   "artist": "Basile Morin",
+   "license": "CC BY-SA 4.0"
+  },
+  "TV Stand": {
+   "file": "tv-stand.jpg",
+   "title": "TV stand.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:TV_stand.jpg",
+   "artist": "Fahat778899",
+   "license": "CC BY-SA 4.0"
+  },
+  "Notebook": {
+   "file": "notebook.jpg",
+   "title": "BIEK 1814 Notebook.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BIEK_1814_Notebook.jpg",
+   "artist": "BIEK",
+   "license": "CC BY-SA 3.0"
+  },
+  "Ballpoint Pen Set": {
+   "file": "ballpoint-pen-set.jpg",
+   "title": "Bic 4 couleurs.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bic_4_couleurs.jpg",
+   "artist": "Prog138",
+   "license": "CC BY-SA 4.0"
+  },
+  "Novel": {
+   "file": "novel.jpg",
+   "title": "Novel Mengalun Badai.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Novel_Mengalun_Badai.jpg",
+   "artist": "Zahirul Nukman",
+   "license": "CC BY-SA 3.0"
+  },
+  "Dictionary": {
+   "file": "dictionary.jpg",
+   "title": "Auerbach open.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Auerbach_open.jpg",
+   "artist": "LA2",
+   "license": "CC BY-SA 3.0"
+  },
+  "School Textbook": {
+   "file": "school-textbook.jpg",
+   "title": "Afghan textbooks in Pashto.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Afghan_textbooks_in_Pashto.jpg",
+   "artist": "1st Lt. Emily Chilson",
+   "license": "Public domain"
+  },
+  "Sketchbook": {
+   "file": "sketchbook.jpg",
+   "title": "A notebook with paint brushes.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_notebook_with_paint_brushes.jpg",
+   "artist": "Tim Arterbury",
+   "license": "CC0"
+  },
+  "Desk Organizer": {
+   "file": "desk-organizer.jpg",
+   "title": "Gather, The minimal, modular organizer. (Unsplash).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Gather,_The_minimal,_modular_organizer._(Unsplash).jpg",
+   "artist": "Jeff Sheldon ugmonk",
+   "license": "CC0"
+  },
+  "Pocket Planner": {
+   "file": "pocket-planner.jpg",
+   "title": "Personal organizer with metallic ring binder.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Personal_organizer_with_metallic_ring_binder.jpg",
+   "artist": "Old Photo Profile",
+   "license": "CC BY 2.0"
+  },
+  "Building Blocks": {
+   "file": "building-blocks.jpg",
+   "title": "Toy blocks - Snap 2532.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Toy_blocks_-_Snap_2532.JPG",
+   "artist": "Rameshng",
+   "license": "CC BY-SA 3.0"
+  },
+  "Remote Control Car": {
+   "file": "remote-control-car.jpg",
+   "title": "Nitro Buggy RC Car.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Nitro_Buggy_RC_Car.jpg",
+   "artist": "Quist",
+   "license": "CC BY-SA 4.0"
+  },
+  "Jigsaw Puzzle": {
+   "file": "jigsaw-puzzle.jpg",
+   "title": "Palace of Westminster from the dome on Methodist Central Hall - 1000 piece jigsaw puzzle.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_from_the_dome_on_Methodist_Central_Hall_-_1000_piece_jigsaw_puzzle.jpg",
+   "artist": "Colin",
+   "license": "CC BY-SA 4.0"
+  },
+  "Plush Teddy Bear": {
+   "file": "plush-teddy-bear.jpg",
+   "title": "2023 Pluszowy miś.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_Pluszowy_mi%C5%9B.jpg",
+   "artist": "Jacek Halicki",
+   "license": "CC BY-SA 4.0"
+  },
+  "Board Game": {
+   "file": "board-game.jpg",
+   "title": "Castles of Burgundy (Board Game).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Castles_of_Burgundy_(Board_Game).jpg",
+   "artist": "Mshuang2",
+   "license": "CC0"
+  },
+  "Fashion Doll": {
+   "file": "fashion-doll.jpg",
+   "title": "\"Carmelita\" 2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%22Carmelita%22_2.jpg",
+   "artist": "Fernanda Méndez",
+   "license": "CC BY-SA 4.0"
+  },
+  "Toy Train Set": {
+   "file": "toy-train-set.jpg",
+   "title": "Toy Train Set (Toy Train Set) (48708865722).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Toy_Train_Set_(Toy_Train_Set)_(48708865722).jpg",
+   "artist": "Auckland Museum  Collections from Auckland, Aotearoa New Zealand",
+   "license": "CC BY 2.0"
+  },
+  "Art and Craft Kit": {
+   "file": "art-and-craft-kit.jpg",
+   "title": "Set of watercolor paints - Ariel Waldman.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Set_of_watercolor_paints_-_Ariel_Waldman.jpg",
+   "artist": "Ariel Waldman from Muncie",
+   "license": "CC BY-SA 2.0"
+  },
+  "Football": {
+   "file": "football.jpg",
+   "title": "Giant Soccer Ball.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Giant_Soccer_Ball.jpg",
+   "artist": "A. Scott Fulkerson",
+   "license": "CC BY-SA 4.0"
+  },
+  "Volleyball": {
+   "file": "volleyball.jpg",
+   "title": "Mikasa VLS300 official beach volleyball.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mikasa_VLS300_official_beach_volleyball.jpg",
+   "artist": "Petar Milošević",
+   "license": "CC BY-SA 4.0"
+  },
+  "Cricket Bat": {
+   "file": "cricket-bat.jpg",
+   "title": "GandM Flare DXM bat-Purist 156g ball.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:GandM_Flare_DXM_bat-Purist_156g_ball.jpg",
+   "artist": "Marie-Lan Nguyen",
+   "license": "CC BY 2.5"
+  },
+  "Yoga Mat": {
+   "file": "yoga-mat.jpg",
+   "title": "Yoga mat.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yoga_mat.jpg",
+   "artist": "Gausanchennai",
+   "license": "CC BY-SA 4.0"
+  },
+  "Dumbbell Set": {
+   "file": "dumbbell-set.jpg",
+   "title": "Exercise equipment (rubber ball, light-weight dumbbells, jump rope).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Exercise_equipment_(rubber_ball,_light-weight_dumbbells,_jump_rope).jpg",
+   "artist": "CDC/ Debora Cartagena",
+   "license": "Public domain"
+  },
+  "Badminton Racket": {
+   "file": "badminton-racket.jpg",
+   "title": "Badminton Racket.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Badminton_Racket.jpg",
+   "artist": "hvshop",
+   "license": "CC BY-SA 4.0"
+  },
+  "Jump Rope": {
+   "file": "jump-rope.jpg",
+   "title": "Ghanaian kid (skipping rope) 04.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ghanaian_kid_(skipping_rope)_04.jpg",
+   "artist": "Pambelle12",
+   "license": "CC BY-SA 4.0"
+  },
+  "Camping Tent": {
+   "file": "camping-tent.jpg",
+   "title": "Camping tent on tarp.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Camping_tent_on_tarp.jpg",
+   "artist": "Eden Aviv",
+   "license": "CC0"
+  },
+  "Shampoo": {
+   "file": "shampoo.jpg",
+   "title": "2023 Szampon przeciwłupieżowy Ziaja.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_Szampon_przeciw%C5%82upie%C5%BCowy_Ziaja.jpg",
+   "artist": "Jacek Halicki",
+   "license": "CC BY-SA 4.0"
+  },
+  "Body Lotion": {
+   "file": "body-lotion.jpg",
+   "title": "Banff Centre lotion and shampoo.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Banff_Centre_lotion_and_shampoo.jpg",
+   "artist": "Roland Tanglao from Vancouver, Canada",
+   "license": "CC BY 2.0"
+  },
+  "Perfume": {
+   "file": "perfume.jpg",
+   "title": "Perfume set from Sovjetunio cca 1965.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Perfume_set_from_Sovjetunio_cca_1965.jpg",
+   "artist": "Takkk",
+   "license": "CC BY-SA 3.0"
+  },
+  "Hair Oil": {
+   "file": "hair-oil.jpg",
+   "title": "Walnut-colour Hair-Oil, Hungarian product, 1973.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Walnut-colour_Hair-Oil,_Hungarian_product,_1973.jpg",
+   "artist": "Takkk",
+   "license": "CC BY-SA 3.0"
+  },
+  "Face Cream": {
+   "file": "face-cream.jpg",
+   "title": "16 oz Salt in Red Jar.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:16_oz_Salt_in_Red_Jar.jpg",
+   "artist": "Deadseaspacare",
+   "license": "CC BY-SA 3.0"
+  },
+  "Rose Water": {
+   "file": "rose-water.jpg",
+   "title": "Rose syrup bottles.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Rose_syrup_bottles.jpg",
+   "artist": "Sgconlaw",
+   "license": "CC BY-SA 4.0"
+  },
+  "Sunscreen": {
+   "file": "sunscreen.jpg",
+   "title": "LRP sunscreen bottle.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:LRP_sunscreen_bottle.jpg",
+   "artist": "Netstars22",
+   "license": "CC BY-SA 4.0"
+  },
+  "Liquid Hand Soap": {
+   "file": "liquid-hand-soap.jpg",
+   "title": "Blue liquid soap in a plastic dispenser 2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blue_liquid_soap_in_a_plastic_dispenser_2.jpg",
+   "artist": "Ser Amantio di Nicolao",
+   "license": "CC0"
+  },
+  "Basmati Rice": {
+   "file": "basmati-rice.jpg",
+   "title": "Raw Basmati Rice.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Raw_Basmati_Rice.jpg",
+   "artist": "Gaurav Dhwaj Khadka",
+   "license": "CC BY-SA 4.0"
+  },
+  "Green Tea": {
+   "file": "green-tea.jpg",
+   "title": "Tekoe - Green Grey tea - WikiTea.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tekoe_-_Green_Grey_tea_-_WikiTea.jpg",
+   "artist": "Ash Crow",
+   "license": "CC BY-SA 4.0"
+  },
+  "Black Tea": {
+   "file": "black-tea.jpg",
+   "title": "Darjeeling, India, Darjeeling tea, Black tea.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Darjeeling,_India,_Darjeeling_tea,_Black_tea.jpg",
+   "artist": "Vyacheslav Argenberg",
+   "license": "CC BY 4.0"
+  },
+  "Saffron": {
+   "file": "saffron.jpg",
+   "title": "Safran-Weinviertel Niederreiter 2 Gramm 8285.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Safran-Weinviertel_Niederreiter_2_Gramm_8285.jpg",
+   "artist": "Hubertl",
+   "license": "CC BY-SA 4.0"
+  },
+  "Raisins": {
+   "file": "raisins.jpg",
+   "title": "2023 Rodzynki (1).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_Rodzynki_(1).jpg",
+   "artist": "Jacek Halicki",
+   "license": "CC BY-SA 4.0"
+  },
+  "Almonds": {
+   "file": "almonds.jpg",
+   "title": "Almonds - in shell, shell cracked open, shelled, blanched.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg",
+   "artist": "Ivar Leidus",
+   "license": "CC BY-SA 4.0"
+  },
+  "Pistachios": {
+   "file": "pistachios.jpg",
+   "title": "Pistachio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pistachio.jpg",
+   "artist": "Kobi Schutz",
+   "license": "CC BY-SA 3.0"
+  },
+  "Honey": {
+   "file": "honey.jpg",
+   "title": "Runny hunny.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg",
+   "artist": "Scott Bauer, USDA ARS",
+   "license": "Public domain"
+  },
+  "Backpack": {
+   "file": "backpack.jpg",
+   "title": "Plecak Hiker 50 L HiMountain.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Plecak_Hiker_50_L_HiMountain.jpg",
+   "artist": "WrS.tm.pl",
+   "license": "CC0"
+  },
+  "Laptop Bag": {
+   "file": "laptop-bag.jpg",
+   "title": "Laptop bag.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Laptop_bag.jpg",
+   "artist": "Ion.bostan",
+   "license": "CC BY-SA 3.0"
+  },
+  "Travel Duffel": {
+   "file": "travel-duffel.jpg",
+   "title": "Seabag.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Seabag.jpg",
+   "artist": "Bahamut0013",
+   "license": "CC BY-SA 3.0"
+  },
+  "Handbag": {
+   "file": "handbag.jpg",
+   "title": "Kelly Bag.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kelly_Bag.jpg",
+   "artist": "Wen-Cheng Liu",
+   "license": "CC BY-SA 2.0"
+  },
+  "Shoulder Bag": {
+   "file": "shoulder-bag.jpg",
+   "title": "SAKURAKO gets a new shoulder bag. (6992508655).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:SAKURAKO_gets_a_new_shoulder_bag._(6992508655).jpg",
+   "artist": "MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN",
+   "license": "CC BY 2.0"
+  },
+  "Leather Wallet": {
+   "file": "leather-wallet.jpg",
+   "title": "Leather bi-fold wallet by Eugene Pik (2021) 04.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Leather_bi-fold_wallet_by_Eugene_Pik_(2021)_04.jpg",
+   "artist": "Eugenepik",
+   "license": "CC BY-SA 4.0"
+  },
+  "Suitcase": {
+   "file": "suitcase.jpg",
+   "title": "Belber Striped Suitcase.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Belber_Striped_Suitcase.jpg",
+   "artist": "Sandrine Z",
+   "license": "CC BY-SA 4.0"
+  },
+  "School Bag": {
+   "file": "school-bag.jpg",
+   "title": "Red satchel by Cambridge Satchel Company.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Red_satchel_by_Cambridge_Satchel_Company.jpg",
+   "artist": "Mark Hillary",
+   "license": "CC BY 2.0"
+  },
+  "Claw Hammer": {
+   "file": "claw-hammer.jpg",
+   "title": "Claw-hammer.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Claw-hammer.jpg",
+   "artist": "Evan-Amos",
+   "license": "Public domain"
+  },
+  "Screwdriver Set": {
+   "file": "screwdriver-set.jpg",
+   "title": "Screwdriver set with great variety of bits and ratchet screwdriver.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Screwdriver_set_with_great_variety_of_bits_and_ratchet_screwdriver.jpg",
+   "artist": "Pittigrilli",
+   "license": "CC BY 4.0"
+  },
+  "Adjustable Wrench": {
+   "file": "adjustable-wrench.jpg",
+   "title": "2023 Klucz nastawny.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_Klucz_nastawny.jpg",
+   "artist": "Jacek Halicki",
+   "license": "CC BY-SA 4.0"
+  },
+  "Cordless Drill": {
+   "file": "cordless-drill.jpg",
+   "title": "CORDLESS DRILL.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:CORDLESS_DRILL.jpg",
+   "artist": "Abduldedysubhansyah",
+   "license": "CC BY-SA 4.0"
+  },
+  "Tape Measure": {
+   "file": "tape-measure.jpg",
+   "title": "Measuring-tape.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Measuring-tape.jpg",
+   "artist": "Evan-Amos",
+   "license": "Public domain"
+  },
+  "Pliers Set": {
+   "file": "pliers-set.jpg",
+   "title": "Tool-pliers.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tool-pliers.jpg",
+   "artist": "Evan-Amos",
+   "license": "Public domain"
+  },
+  "Tool Box": {
+   "file": "tool-box.jpg",
+   "title": "WWII toolbox at Easton Lodge Gardens, Little Easton, Essex, England.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:WWII_toolbox_at_Easton_Lodge_Gardens,_Little_Easton,_Essex,_England.jpg",
+   "artist": "Acabashi",
+   "license": "CC BY-SA 4.0"
+  },
+  "Hand Saw": {
+   "file": "hand-saw.jpg",
+   "title": "Pily rozne 01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pily_rozne_01.jpg",
+   "artist": "Mnemosine",
+   "license": "Public domain"
+  },
+  "Hand-knotted Wool Rug": {
+   "file": "hand-knotted-wool-rug.jpg",
+   "title": "Chequerboard rug probably Damascus Syria 16th century.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chequerboard_rug_probably_Damascus_Syria_16th_century.jpg",
+   "artist": "",
+   "license": "Public domain"
+  },
+  "Prayer Mat": {
+   "file": "prayer-mat.jpg",
+   "title": "Prayer Mat.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Prayer_Mat.jpg",
+   "artist": "Mian09",
+   "license": "CC0"
+  },
+  "Kilim Runner": {
+   "file": "kilim-runner.jpg",
+   "title": "Bijar Kilim 19th century.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bijar_Kilim_19th_century.jpg",
+   "artist": "",
+   "license": "Public domain"
+  },
+  "Cotton Bed Sheet": {
+   "file": "cotton-bed-sheet.jpg",
+   "title": "Bed in Seattle hotel.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bed_in_Seattle_hotel.jpg",
+   "artist": "Liz Lawley",
+   "license": "CC BY-SA 2.0"
+  },
+  "Wool Blanket": {
+   "file": "wool-blanket.jpg",
+   "title": "Blanket (AM 2007.16.1-2).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blanket_(AM_2007.16.1-2).jpg",
+   "artist": "Onehunga Woollen Mills",
+   "license": "CC BY 4.0"
+  },
+  "Cushion Cover Set": {
+   "file": "cushion-cover-set.jpg",
+   "title": "Kitten among sofa cushions (2010).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kitten_among_sofa_cushions_(2010).jpg",
+   "artist": "Feliciano Guimarães from Guimarães, Portugal",
+   "license": "CC BY 2.0"
+  },
+  "Curtain Panel": {
+   "file": "curtain-panel.jpg",
+   "title": "Windows Curtains Tbilisi (Unsplash).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Windows_Curtains_Tbilisi_(Unsplash).jpg",
+   "artist": "Orlova Maria orlovamaria",
+   "license": "CC0"
+  },
+  "Table Cloth": {
+   "file": "table-cloth.jpg",
+   "title": "Tablecloth 01.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Tablecloth_01.JPG",
+   "artist": "Radek Bartoš",
+   "license": "CC BY-SA 3.0"
+  },
+  "Silver Ring": {
+   "file": "silver-ring.jpg",
+   "title": "Amore ring sterling silver IV.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Amore_ring_sterling_silver_IV.jpg",
+   "artist": "Mark Somma",
+   "license": "CC BY 2.0"
+  },
+  "Lapis Lazuli Pendant": {
+   "file": "lapis-lazuli-pendant.jpg",
+   "title": "19th Century lapis lazuli and diamond pendant.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:19th_Century_lapis_lazuli_and_diamond_pendant.jpg",
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0"
+  },
+  "Gold-plated Necklace": {
+   "file": "gold-plated-necklace.jpg",
+   "title": "Minoan gold necklace archmus Heraklion.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Minoan_gold_necklace_archmus_Heraklion.jpg",
+   "artist": "Jebulon",
+   "license": "CC0"
+  },
+  "Bracelet": {
+   "file": "bracelet.jpg",
+   "title": "20260625 Gilt silver bracelet with linked beads and vines.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20260625_Gilt_silver_bracelet_with_linked_beads_and_vines.jpg",
+   "artist": "Windmemories",
+   "license": "CC BY-SA 4.0"
+  },
+  "Earrings": {
+   "file": "earrings.jpg",
+   "title": "Earrings in a fair in India 02.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Earrings_in_a_fair_in_India_02.jpg",
+   "artist": "Suyash Dwivedi",
+   "license": "CC BY-SA 4.0"
+  },
+  "Wrist Watch": {
+   "file": "wrist-watch.jpg",
+   "title": "Fossil wristwatch with white background.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Fossil_wristwatch_with_white_background.jpg",
+   "artist": "Cvmontuy",
+   "license": "CC BY-SA 4.0"
+  },
+  "Cufflinks": {
+   "file": "cufflinks.jpg",
+   "title": "Cufflinks-awi hg.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cufflinks-awi_hg.jpg",
+   "artist": "Hgrobe",
+   "license": "CC BY-SA 3.0"
+  },
+  "Pearl Set": {
+   "file": "pearl-set.jpg",
+   "title": "Long pearl necklace with cultured baroque saltwater pearls 4.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Long_pearl_necklace_with_cultured_baroque_saltwater_pearls_4.jpg",
+   "artist": "W.carter",
+   "license": "CC BY 4.0"
+  }
+ },
+ "site": {
+  "source_name": "4sough.com",
+  "source_url": "https://4sough.com/mag/kabul-bahar-sarab-commercial-center/",
+  "photos": {
+   "front": {
+    "file": "bahar-sarab-front.webp",
+    "alt": "Front of the Bahar Sarab Business Center, Dasht-e-Barchi, Kabul"
+   },
+   "side": {
+    "file": "bahar-sarab-side.webp",
+    "alt": "Bahar Sarab Business Center seen from the street, Dasht-e-Barchi, Kabul"
+   }
+  }
+ }
+}

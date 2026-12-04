@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}Refund request - {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+  <div class="card card-narrow">
+    <h1>Refund request</h1>
+    <p>Order <a href="{% url 'orders:detail' order.number %}">{{ order.number }}</a> &middot; {{ order.total_amount|money }} &middot; <span class="{{ order.state|badge_class }}">{{ order.state_label }}</span></p>
+    {% if can_request_refund %}
+      <p class="muted">Refunds are available for cancelled orders that were paid. The order is marked "Refunded" only after the refund has been verified.</p>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% include "components/_form.html" %}
+        <div class="form-actions">
+          <button class="btn" type="submit">Submit request</button>
+          <a class="btn btn-secondary" href="{% url 'orders:detail' order.number %}">Back</a>
+        </div>
+      </form>
+    {% else %}
+      <div class="alert alert-warning">
+        A refund cannot be requested for this order right now. Either it is not a cancelled, paid order, or a refund is already in progress or completed.
+      </div>
+      <a class="btn btn-secondary" href="{% url 'orders:detail' order.number %}">Back to order</a>
+    {% endif %}
+  </div>
+{% endblock %}

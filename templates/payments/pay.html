@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}Pay for {{ order.number }} - {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+  <div class="card card-narrow">
+    <h1>Pay for order {{ order.number }}</h1>
+    <div class="sim-banner" role="note">SIMULATED PAYMENT. No real money is charged and no card details are collected. Choose an outcome to exercise the workflow.</div>
+    <p>Amount due: <strong style="font-size:1.3rem">{{ order.total_amount|money }}</strong></p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "components/_form.html" %}
+      <div class="form-actions">
+        <button class="btn btn-success" type="submit" name="outcome" value="success">Simulate successful payment</button>
+        <button class="btn btn-secondary" type="submit" name="outcome" value="failure">Simulate failed payment</button>
+      </div>
+    </form>
+    <p class="small" style="margin-top:1rem"><a href="{% url 'orders:detail' order.number %}">Back to order</a></p>
+  </div>
+{% endblock %}

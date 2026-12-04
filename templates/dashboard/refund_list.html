@@ -1,0 +1,43 @@
+{% extends "dashboard/base.html" %}
+{% load shop_extras %}
+{% block dash_title %}Refunds{% endblock %}
+{% block dash_content %}
+  <h1>Refunds</h1>
+  <form class="card" method="get" style="margin-bottom:1rem">
+    <div class="filters">
+      <div class="field"><label for="{{ form.status.id_for_label }}">Status</label>{{ form.status }}</div>
+      <div><button class="btn" type="submit">Filter</button></div>
+    </div>
+  </form>
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>Order</th><th>Customer</th><th class="num">Amount</th><th>Status</th><th>Reason</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for r in page.object_list %}
+        <tr>
+          <td>{{ r.pk }}</td>
+          <td><a href="{% url 'dashboard:order_detail' r.order.number %}">{{ r.order.number }}</a></td>
+          <td>{{ r.order.user.get_username }}</td>
+          <td class="num">{{ r.amount|money }}</td>
+          <td><span class="{{ r.status|badge_class }}">{{ r.get_status_display }}</span>{% if r.failure_reason %}<div class="muted small">{{ r.failure_reason }}</div>{% endif %}</td>
+          <td>{{ r.reason|default:"-" }}</td>
+          <td>
+            {% if perms.payments.change_refund %}
+              <div class="row-actions">
+                {% if r.status == "REQUESTED" %}
+                  <form class="inline-form" method="post" action="{% url 'dashboard:refund_action' r.pk 'start' %}">{% csrf_token %}<button class="btn btn-sm" type="submit">Start processing</button></form>
+                {% elif r.status == "PROCESSING" %}
+                  <form class="inline-form" method="post" action="{% url 'dashboard:refund_action' r.pk 'succeed' %}">{% csrf_token %}<button class="btn btn-success btn-sm" type="submit">Simulate success</button></form>
+                  <form class="inline-form" method="post" action="{% url 'dashboard:refund_action' r.pk 'fail' %}">{% csrf_token %}<button class="btn btn-danger btn-sm" type="submit">Simulate failure</button></form>
+                {% elif r.status == "FAILED" %}
+                  <form class="inline-form" method="post" action="{% url 'dashboard:refund_action' r.pk 'retry' %}">{% csrf_token %}<button class="btn btn-secondary btn-sm" type="submit">Retry</button></form>
+                {% endif %}
+              </div>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}<tr><td colspan="7" class="muted">No refunds found.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  {% include "components/_pagination.html" %}
+  {% if PAYMENT_SIMULATION_ENABLED %}<p class="sim-note" style="margin-top:1rem">Refund results are simulated; no real money is moved.</p>{% endif %}
+{% endblock %}

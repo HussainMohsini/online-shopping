@@ -1,0 +1,98 @@
+{% extends "dashboard/base.html" %}
+{% load shop_extras %}
+{% block dash_title %}Order {{ order.number }}{% endblock %}
+{% block dash_content %}
+  <div class="page-head">
+    <div>
+      <h1>{{ order.number }}</h1>
+      <span class="{{ order.state|badge_class }}">{{ order.state_label }}</span>
+      <span class="muted small">{{ order.user.get_username }} &middot; {{ order.user.email }}</span>
+    </div>
+    <a class="btn btn-secondary" href="{% url 'dashboard:order_list' %}">All orders</a>
+  </div>
+
+  {% if perms.orders.change_order %}
+    {% if can_confirm or can_deliver or can_complete or can_cancel %}
+      <section class="card">
+        <h2>Actions</h2>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <div class="field">
+            <label for="note">Note (optional, stored in history)</label>
+            <input id="note" type="text" name="note" maxlength="500">
+          </div>
+          <div class="row-actions">
+            {% if can_confirm %}<button class="btn btn-success" type="submit" formaction="{% url 'dashboard:order_action' order.number 'confirm' %}">Confirm order</button>{% endif %}
+            {% if can_deliver %}<button class="btn" type="submit" formaction="{% url 'dashboard:order_action' order.number 'deliver' %}">Record delivery</button>{% endif %}
+            {% if can_complete %}<button class="btn btn-success" type="submit" formaction="{% url 'dashboard:order_action' order.number 'complete' %}">Complete order</button>{% endif %}
+            {% if can_cancel %}<button class="btn btn-danger" type="submit" formaction="{% url 'dashboard:order_action' order.number 'cancel' %}" onclick="return confirm('Cancel this order?')">Cancel order</button>{% endif %}
+          </div>
+        </form>
+      </section>
+    {% endif %}
+  {% endif %}
+
+  <div class="grid-2" style="margin-top:1rem">
+    <div class="stack">
+      {% include "orders/_summary.html" %}
+      <section class="card">
+        <h2>Payments</h2>
+        <div class="table-wrap" style="border:0"><table>
+          <thead><tr><th>Reference</th><th>Method</th><th class="num">Amount</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for p in payments %}
+              <tr><td>{{ p.transaction_reference }}{% if p.is_simulated %}<div class="sim-note">SIMULATED</div>{% endif %}</td><td>{{ p.get_method_display }}</td><td class="num">{{ p.amount|money }}</td><td><span class="{{ p.status|badge_class }}">{{ p.get_status_display }}</span></td></tr>
+            {% empty %}<tr><td colspan="4" class="muted">No payments.</td></tr>{% endfor %}
+          </tbody>
+        </table></div>
+      </section>
+      <section class="card">
+        <h2>Refunds</h2>
+        <div class="table-wrap" style="border:0"><table>
+          <thead><tr><th>#</th><th class="num">Amount</th><th>Status</th><th>Reason</th></tr></thead>
+          <tbody>
+            {% for r in refunds %}
+              <tr><td>{{ r.pk }}</td><td class="num">{{ r.amount|money }}</td><td><span class="{{ r.status|badge_class }}">{{ r.get_status_display }}</span></td><td>{{ r.reason|default:"-" }}</td></tr>
+            {% empty %}<tr><td colspan="4" class="muted">No refunds.</td></tr>{% endfor %}
+          </tbody>
+        </table></div>
+        {% if refunds %}<p class="small"><a href="{% url 'dashboard:refund_list' %}">Manage refunds</a></p>{% endif %}
+      </section>
+    </div>
+    <div class="stack">
+      <section class="card">
+        <h2>Delivery</h2>
+        <address style="font-style:normal">
+          {{ order.recipient_name }}<br>{{ order.address_line1 }}<br>
+          {% if order.address_line2 %}{{ order.address_line2 }}<br>{% endif %}
+          {{ order.city }}{% if order.region %}, {{ order.region }}{% endif %} {{ order.postal_code }}<br>{{ order.country }}<br>
+          <span class="muted">{{ order.phone }}</span>
+        </address>
+      </section>
+      <section class="card">
+        <h2>Status history</h2>
+        <ul class="timeline">
+          {% for h in history %}
+            <li>
+              <strong>{{ h.from_state|label }} &rarr; {{ h.to_state|label }}</strong> <span class="muted small">[{{ h.event }}]</span>
+              <div class="when">{{ h.created_at|date:"Y-m-d H:i" }} &middot; {{ h.actor.get_username|default:"system" }}</div>
+              {% if h.note %}<div class="small">{{ h.note }}</div>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% if rejections %}
+        <section class="card">
+          <h2>Rejected attempts</h2>
+          <ul class="timeline">
+            {% for r in rejections %}
+              <li><strong>{{ r.event }}</strong> in {{ r.from_state|label }}
+                <div class="when">{{ r.created_at|date:"Y-m-d H:i" }} &middot; {{ r.actor.get_username|default:"system" }}</div>
+                <div class="small">{{ r.reason }}</div></li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "dashboard/base.html" %}
+{% block dash_title %}{% if category %}Edit category{% else %}New category{% endif %}{% endblock %}
+{% block dash_content %}
+  <h1>{% if category %}Edit {{ category.name }}{% else %}New category{% endif %}</h1>
+  <form class="card" method="post" novalidate>
+    {% csrf_token %}
+    {% include "components/_form.html" %}
+    <div class="form-actions">
+      <button class="btn" type="submit">Save</button>
+      <a class="btn btn-secondary" href="{% url 'dashboard:category_list' %}">Cancel</a>
+    </div>
+  </form>
+{% endblock %}

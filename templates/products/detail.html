@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static shop_extras %}
+{% block title %}{{ product.name }} - {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+  <p class="small"><a href="{% url 'products:list' %}">Products</a> / <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a></p>
+  <div class="detail-layout">
+    <div>
+      <div class="detail-image">
+        <img src="{% if product.image %}{{ product.image.url }}{% else %}{% static 'img/placeholder.svg' %}{% endif %}" alt="{{ product.name }}">
+      </div>
+      {% if product.image_source_url %}
+        <p class="small muted">
+          <a href="{{ product.image_source_url }}" rel="noopener noreferrer" target="_blank">{{ product.image_credit }}</a>.
+          Illustrative photo of this type of product; colour and brand may differ.
+        </p>
+      {% endif %}
+    </div>
+    <div>
+      <h1>{{ product.name }}</h1>
+      <p class="muted small">SKU: {{ product.sku }}</p>
+      <p class="price" style="font-size:1.6rem">{{ product.price|money }}</p>
+      {% if product.stock == 0 %}
+        <p><span class="badge badge-danger">Out of stock</span></p>
+      {% elif product.is_low_stock %}
+        <p><span class="badge badge-warning">Only {{ product.stock }} left</span></p>
+      {% else %}
+        <p><span class="badge badge-success">In stock ({{ product.stock }} available)</span></p>
+      {% endif %}
+      <div style="white-space:pre-line">{{ product.description }}</div>
+
+      {% if product.is_purchasable %}
+        {% if user.is_authenticated %}
+          <form class="qty-form" method="post" action="{% url 'cart:add' product.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.path }}">
+            <label class="sr-only" for="qty">Quantity</label>
+            <input id="qty" type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" required>
+            <button class="btn" type="submit">Add to cart</button>
+          </form>
+        {% else %}
+          <a class="btn" href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">Log in to buy</a>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+
+  {% if related %}
+    <h2 style="margin-top:2.5rem">More in {{ product.category.name }}</h2>
+    <div class="product-grid">
+      {% for product in related %}{% include "components/_product_card.html" %}{% endfor %}
+    </div>
+  {% endif %}
+{% endblock %}

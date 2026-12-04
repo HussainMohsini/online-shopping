@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}Cancel order {{ order.number }} - {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+  <div class="card card-narrow">
+    <h1>Cancel order {{ order.number }}</h1>
+    <p>Total: <strong>{{ order.total_amount|money }}</strong> &middot; <span class="{{ order.state|badge_class }}">{{ order.state_label }}</span></p>
+    {% if will_refund %}
+      <div class="alert alert-info">This order has been paid. After cancelling, a refund request is opened automatically and the order stays "Cancelled" until the refund is verified.</div>
+    {% else %}
+      <div class="alert alert-info">This order has not been paid, so nothing will be refunded.</div>
+    {% endif %}
+    <form method="post" novalidate data-confirm="Cancel this order? This cannot be undone.">
+      {% csrf_token %}
+      {% include "components/_form.html" %}
+      <div class="form-actions">
+        <button class="btn btn-danger" type="submit">Cancel order</button>
+        <a class="btn btn-secondary" href="{% url 'orders:detail' order.number %}">Keep order</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

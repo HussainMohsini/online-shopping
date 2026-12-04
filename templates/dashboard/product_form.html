@@ -1,0 +1,13 @@
+{% extends "dashboard/base.html" %}
+{% block dash_title %}{% if product %}Edit product{% else %}New product{% endif %}{% endblock %}
+{% block dash_content %}
+  <h1>{% if product %}Edit {{ product.name }}{% else %}New product{% endif %}</h1>
+  <form class="card" method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {% include "components/_form.html" %}
+    <div class="form-actions">
+      <button class="btn" type="submit">Save</button>
+      <a class="btn btn-secondary" href="{% url 'dashboard:product_list' %}">Cancel</a>
+    </div>
+  </form>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% include "components/_form_errors.html" %}
+{% for field in form %}
+  {% if field.is_hidden %}{{ field }}{% else %}{% include "components/_field.html" %}{% endif %}
+{% endfor %}

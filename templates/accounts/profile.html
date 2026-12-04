@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}My profile - {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <h1>My profile</h1>
+    <a class="btn btn-secondary" href="{% url 'accounts:password_change' %}">Change password</a>
+  </div>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="grid-2">
+      <section class="card">
+        <h2>Account</h2>
+        <p class="muted small">Username: <strong>{{ user.get_username }}</strong></p>
+        {% with form=user_form %}{% include "components/_form.html" %}{% endwith %}
+      </section>
+      <section class="card">
+        <h2>Contact and default delivery address</h2>
+        {% with form=profile_form %}{% include "components/_form.html" %}{% endwith %}
+      </section>
+    </div>
+    <div class="form-actions"><button class="btn" type="submit">Save changes</button></div>
+  </form>
+{% endblock %}

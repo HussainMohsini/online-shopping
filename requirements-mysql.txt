@@ -1,0 +1,5 @@
+-r requirements.txt
+# Needs the MySQL client headers to build:
+#   Debian/Ubuntu: sudo apt install libmysqlclient-dev pkgconf build-essential python3-dev
+#   (MariaDB: libmariadb-dev)   macOS: brew install mysql-client pkg-config
+mysqlclient>=2.2

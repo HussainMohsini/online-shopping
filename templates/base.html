@@ -1,0 +1,62 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SHOP_NAME }}{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/icon.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'js/app.js' %}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="{% url 'products:home' %}">
+        <img src="{% static 'img/icon.svg' %}" alt="" width="32" height="32">
+        <span>{{ SHOP_NAME }}</span>
+      </a>
+      <form class="nav-search" action="{% url 'products:list' %}" method="get" role="search">
+        <label class="sr-only" for="nav-q">Search products</label>
+        <input id="nav-q" type="search" name="q" maxlength="100" placeholder="Search products" value="{{ request.GET.q }}">
+        <button class="btn btn-secondary" type="submit">Search</button>
+      </form>
+      <button class="btn btn-secondary nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links" data-nav-links>
+        <li><a href="{% url 'products:list' %}">Products</a></li>
+        {% if user.is_authenticated %}
+          <li>
+            <a href="{% url 'cart:detail' %}">Cart{% if cart_count %}<span class="cart-count" aria-label="{{ cart_count }} items">{{ cart_count }}</span>{% endif %}</a>
+          </li>
+          <li><a href="{% url 'orders:list' %}">My orders</a></li>
+          {% if user.is_staff %}<li><a href="{% url 'dashboard:index' %}">Dashboard</a></li>{% endif %}
+          <li><a href="{% url 'accounts:profile' %}">{{ user.get_username }}</a></li>
+          <li>
+            <form class="inline-form" method="post" action="{% url 'accounts:logout' %}">
+              {% csrf_token %}
+              <button class="link" type="submit">Log out</button>
+            </form>
+          </li>
+        {% else %}
+          <li><a href="{% url 'accounts:login' %}">Log in</a></li>
+          <li><a href="{% url 'accounts:register' %}">Register</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block hero %}{% endblock %}
+    <div class="container">
+      {% include "components/_messages.html" %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">&copy; {% now "Y" %} {{ SHOP_NAME }}.{% if PAYMENT_SIMULATION_ENABLED %} Payments are simulated; no real money is charged.{% endif %}
+      <span class="footer-credit">Market photos: <a href="{{ SITE_PHOTOS.source_url }}" rel="noopener noreferrer" target="_blank">{{ SITE_PHOTOS.source_name }}</a></span>
+    </div>
+  </footer>
+</body>
+</html>

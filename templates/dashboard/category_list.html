@@ -1,0 +1,31 @@
+{% extends "dashboard/base.html" %}
+{% block dash_title %}Categories{% endblock %}
+{% block dash_content %}
+  <div class="page-head">
+    <h1>Categories</h1>
+    {% if perms.products.add_category %}<a class="btn" href="{% url 'dashboard:category_create' %}">New category</a>{% endif %}
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Name</th><th class="num">Products</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for c in page.object_list %}
+        <tr>
+          <td>{{ c.name }}</td><td class="num">{{ c.product_count }}</td>
+          <td><span class="badge {% if c.is_active %}badge-success{% else %}badge-neutral{% endif %}">{% if c.is_active %}Active{% else %}Inactive{% endif %}</span></td>
+          <td>
+            {% if perms.products.change_category %}
+              <div class="row-actions">
+                <a class="btn btn-secondary btn-sm" href="{% url 'dashboard:category_edit' c.pk %}">Edit</a>
+                <form class="inline-form" method="post" action="{% url 'dashboard:category_toggle' c.pk %}">
+                  {% csrf_token %}
+                  <button class="btn btn-secondary btn-sm" type="submit">{% if c.is_active %}Deactivate{% else %}Activate{% endif %}</button>
+                </form>
+              </div>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}<tr><td colspan="4" class="muted">No categories yet.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  {% include "components/_pagination.html" %}
+{% endblock %}

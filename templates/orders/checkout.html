@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}Checkout - {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+  <h1>Checkout</h1>
+  {% if problems %}
+    <div class="alert alert-error" role="alert">
+      <div>Some items need attention:
+        <ul>{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul>
+        <a href="{% url 'cart:detail' %}">Back to cart</a>
+      </div>
+    </div>
+  {% endif %}
+  <div class="grid-2">
+    <form class="card" method="post" novalidate>
+      {% csrf_token %}
+      <h2>Delivery details</h2>
+      {% include "components/_form_errors.html" %}
+      <div class="form-row">
+        {% for field in form %}{% include "components/_field.html" %}{% endfor %}
+      </div>
+      <div class="form-actions">
+        <button class="btn" type="submit" {% if problems %}disabled{% endif %}>Place order</button>
+        <a class="btn btn-secondary" href="{% url 'cart:detail' %}">Back to cart</a>
+      </div>
+    </form>
+    <aside class="card">
+      <h2>Your order</h2>
+      <ul style="list-style:none;padding:0;margin:0 0 1rem">
+        {% for item in items %}
+          <li style="display:flex;justify-content:space-between;gap:1rem;padding:.25rem 0">
+            <span>{{ item.quantity }} &times; {{ item.product.name }}</span><span>{{ item.subtotal|money }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="totals"><span>Total</span><span>{{ total|money }}</span></div>
+      <p class="muted small">The final total is calculated on the server when you place the order. You will pay on the next step.</p>
+    </aside>
+  </div>
+{% endblock %}

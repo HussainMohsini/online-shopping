@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+{% block hero %}
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div class="hero-body">
+        <h1 id="hero-title">Welcome to {{ SHOP_NAME }}</h1>
+        <p>Browse our catalogue, add items to your cart and track your order from payment to delivery.</p>
+        <a class="btn" href="{% url 'products:list' %}">Shop all products</a>
+      </div>
+      <figure class="hero-figure">
+        <img src="{% static 'img/bahar-sarab-side.webp' %}" alt="{{ SITE_PHOTOS.photos.side.alt }}" width="860" height="616">
+        <figcaption>Bahar Sarab Business Center, Dasht-e-Barchi, Kabul</figcaption>
+      </figure>
+    </div>
+  </section>
+{% endblock %}
+{% block content %}
+  {% if categories %}
+    <h2>Categories</h2>
+    <div class="chips">
+      {% for category in categories %}<a class="chip" href="{{ category.get_absolute_url }}">{{ category.name }}</a>{% endfor %}
+    </div>
+  {% endif %}
+
+  <h2>New arrivals</h2>
+  {% if products %}
+    <div class="product-grid">
+      {% for product in products %}{% include "components/_product_card.html" %}{% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">No products are available yet. Please check back soon.</p>
+  {% endif %}
+{% endblock %}

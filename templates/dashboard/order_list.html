@@ -1,0 +1,28 @@
+{% extends "dashboard/base.html" %}
+{% load shop_extras %}
+{% block dash_title %}Orders{% endblock %}
+{% block dash_content %}
+  <h1>Orders</h1>
+  <form class="card" method="get" style="margin-bottom:1rem">
+    <div class="filters">
+      <div class="field"><label for="{{ form.q.id_for_label }}">Search</label>{{ form.q }}</div>
+      <div class="field"><label for="{{ form.state.id_for_label }}">State</label>{{ form.state }}</div>
+      <div><button class="btn" type="submit">Filter</button></div>
+    </div>
+  </form>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Order</th><th>Customer</th><th>Placed</th><th>Status</th><th class="num">Total</th></tr></thead>
+    <tbody>
+      {% for o in page.object_list %}
+        <tr>
+          <td><a href="{% url 'dashboard:order_detail' o.number %}">{{ o.number }}</a></td>
+          <td>{{ o.user.get_username }}</td>
+          <td>{{ o.created_at|date:"Y-m-d H:i" }}</td>
+          <td><span class="{{ o.state|badge_class }}">{{ o.state_label }}</span></td>
+          <td class="num">{{ o.total_amount|money }}</td>
+        </tr>
+      {% empty %}<tr><td colspan="5" class="muted">No orders found.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  {% include "components/_pagination.html" %}
+{% endblock %}

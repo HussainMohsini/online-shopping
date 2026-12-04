@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}Order {{ order.number }} - {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <div>
+      <h1>Order {{ order.number }}</h1>
+      <span class="{{ order.state|badge_class }}">{{ order.state_label }}</span>
+      <span class="muted small">placed {{ order.created_at|date:"Y-m-d H:i" }}</span>
+    </div>
+    <div class="row-actions">
+      {% if can_pay %}<a class="btn" href="{% url 'payments:pay' order.number %}">Pay now</a>{% endif %}
+      {% if can_cancel %}<a class="btn btn-secondary" href="{% url 'orders:cancel' order.number %}">Cancel order</a>{% endif %}
+      {% if can_request_refund %}<a class="btn btn-secondary" href="{% url 'orders:refund' order.number %}">Request refund</a>{% endif %}
+    </div>
+  </div>
+
+  {% if order.state == "PENDING_PAYMENT" and not can_pay %}
+    <div class="alert alert-warning">Online payment is not available right now.</div>
+  {% endif %}
+
+  {% if order.state == "CANCELLED" or order.state == "REFUNDED" %}
+    <div class="alert alert-{% if order.state == 'REFUNDED' %}info{% else %}warning{% endif %}">
+      This order is {{ order.state_label|lower }}.
+      {% if order.state == "CANCELLED" and refunds %}A refund is being handled (see below).{% endif %}
+    </div>
+  {% else %}
+    <ol class="tracker" aria-label="Order progress">
+      {% for step in steps %}
+        <li class="{% if step.value == order.state %}current{% endif %}{% if step.value in history_states %} done{% endif %}">{{ step.label }}</li>
+      {% endfor %}
+    </ol>
+  {% endif %}
+
+  <div class="grid-2">
+    <div class="stack">
+      {% include "orders/_summary.html" %}
+
+      <section class="card">
+        <h2>Payments</h2>
+        {% if payments %}
+          <div class="table-wrap" style="border:0"><table>
+            <thead><tr><th>Reference</th><th>Method</th><th class="num">Amount</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody>
+              {% for p in payments %}
+                <tr>
+                  <td>{{ p.transaction_reference }}{% if p.is_simulated %}<div class="sim-note">SIMULATED - not a real transaction</div>{% endif %}</td>
+                  <td>{{ p.get_method_display }}</td>
+                  <td class="num">{{ p.amount|money }}</td>
+                  <td><span class="{{ p.status|badge_class }}">{{ p.get_status_display }}</span>{% if p.failure_reason %}<div class="muted small">{{ p.failure_reason }}</div>{% endif %}</td>
+                  <td>{{ p.created_at|date:"Y-m-d H:i" }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table></div>
+        {% else %}
+          <p class="muted">No payments yet.</p>
+        {% endif %}
+      </section>
+
+      {% if refunds %}
+        <section class="card">
+          <h2>Refunds</h2>
+          <div class="table-wrap" style="border:0"><table>
+            <thead><tr><th>Requested</th><th class="num">Amount</th><th>Status</th><th>Reference</th></tr></thead>
+            <tbody>
+              {% for r in refunds %}
+                <tr>
+                  <td>{{ r.created_at|date:"Y-m-d H:i" }}</td>
+                  <td class="num">{{ r.amount|money }}</td>
+                  <td><span class="{{ r.status|badge_class }}">{{ r.get_status_display }}</span>{% if r.failure_reason %}<div class="muted small">{{ r.failure_reason }}</div>{% endif %}</td>
+                  <td>{{ r.transaction_reference|default:"-" }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table></div>
+        </section>
+      {% endif %}
+    </div>
+
+    <div class="stack">
+      <section class="card">
+        <h2>Delivery</h2>
+        <address style="font-style:normal">
+          {{ order.recipient_name }}<br>
+          {{ order.address_line1 }}<br>
+          {% if order.address_line2 %}{{ order.address_line2 }}<br>{% endif %}
+          {{ order.city }}{% if order.region %}, {{ order.region }}{% endif %} {{ order.postal_code }}<br>
+          {{ order.country }}<br>
+          <span class="muted">{{ order.phone }}</span>
+        </address>
+      </section>
+      <section class="card">
+        <h2>Status history</h2>
+        <ul class="timeline">
+          {% for h in history %}
+            <li>
+              <strong>{{ h.to_state|label }}</strong>
+              <div class="when">{{ h.created_at|date:"Y-m-d H:i" }}</div>
+              {% if h.note %}<div class="small">{{ h.note }}</div>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    </div>
+  </div>
+{% endblock %}

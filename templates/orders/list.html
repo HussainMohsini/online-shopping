@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}My orders - {{ SHOP_NAME }}{% endblock %}
+{% block content %}
+  <h1>My orders</h1>
+  {% if page.object_list %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Order</th><th>Placed</th><th>Status</th><th class="num">Total</th><th></th></tr></thead>
+        <tbody>
+          {% for order in page.object_list %}
+            <tr>
+              <td><a href="{% url 'orders:detail' order.number %}">{{ order.number }}</a></td>
+              <td>{{ order.created_at|date:"Y-m-d H:i" }}</td>
+              <td><span class="{{ order.state|badge_class }}">{{ order.state_label }}</span></td>
+              <td class="num">{{ order.total_amount|money }}</td>
+              <td class="right"><a class="btn btn-secondary btn-sm" href="{% url 'orders:detail' order.number %}">View</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "components/_pagination.html" %}
+  {% else %}
+    <div class="card"><p>You have not placed any orders yet.</p><a class="btn" href="{% url 'products:list' %}">Start shopping</a></div>
+  {% endif %}
+{% endblock %}

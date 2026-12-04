@@ -1,0 +1,42 @@
+{% extends "dashboard/base.html" %}
+{% load shop_extras %}
+{% block dash_title %}Products{% endblock %}
+{% block dash_content %}
+  <div class="page-head">
+    <h1>Products</h1>
+    {% if perms.products.add_product %}<a class="btn" href="{% url 'dashboard:product_create' %}">New product</a>{% endif %}
+  </div>
+  <form class="card" method="get" style="margin-bottom:1rem">
+    <div class="filters">
+      <div class="field"><label for="{{ form.q.id_for_label }}">Search</label>{{ form.q }}</div>
+      <div class="field"><label for="{{ form.active.id_for_label }}">Status</label>{{ form.active }}</div>
+      <div class="field checkbox-field"><label for="{{ form.low_stock.id_for_label }}">{{ form.low_stock }} Low stock only</label></div>
+      <div><button class="btn" type="submit">Filter</button></div>
+    </div>
+  </form>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Product</th><th>SKU</th><th>Category</th><th class="num">Price</th><th class="num">Stock</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for p in page.object_list %}
+        <tr>
+          <td>{{ p.name }}</td><td>{{ p.sku }}</td><td>{{ p.category.name }}</td>
+          <td class="num">{{ p.price|money }}</td>
+          <td class="num">{{ p.stock }}</td>
+          <td><span class="badge {% if p.is_active %}badge-success{% else %}badge-neutral{% endif %}">{% if p.is_active %}Active{% else %}Inactive{% endif %}</span></td>
+          <td>
+            <div class="row-actions">
+              {% if perms.products.change_product %}
+                <a class="btn btn-secondary btn-sm" href="{% url 'dashboard:product_edit' p.pk %}">Edit</a>
+                <form class="inline-form" method="post" action="{% url 'dashboard:product_toggle' p.pk %}">
+                  {% csrf_token %}
+                  <button class="btn btn-secondary btn-sm" type="submit">{% if p.is_active %}Deactivate{% else %}Activate{% endif %}</button>
+                </form>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+      {% empty %}<tr><td colspan="7" class="muted">No products found.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  {% include "components/_pagination.html" %}
+{% endblock %}

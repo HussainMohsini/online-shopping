@@ -1,0 +1,33 @@
+{% extends "dashboard/base.html" %}
+{% block dash_title %}Customers{% endblock %}
+{% block dash_content %}
+  <h1>Customers</h1>
+  <form class="card" method="get" style="margin-bottom:1rem">
+    <div class="filters">
+      <div class="field"><label for="{{ form.q.id_for_label }}">Search</label>{{ form.q }}</div>
+      <div><button class="btn" type="submit">Search</button></div>
+    </div>
+  </form>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Username</th><th>Name</th><th>Email</th><th>Joined</th><th class="num">Orders</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for c in page.object_list %}
+        <tr>
+          <td>{{ c.username }}</td><td>{{ c.get_full_name|default:"-" }}</td><td>{{ c.email }}</td>
+          <td>{{ c.date_joined|date:"Y-m-d" }}</td>
+          <td class="num">{% if c.order_count %}<a href="{% url 'dashboard:order_list' %}?q={{ c.username|urlencode }}">{{ c.order_count }}</a>{% else %}0{% endif %}</td>
+          <td><span class="badge {% if c.is_active %}badge-success{% else %}badge-neutral{% endif %}">{% if c.is_active %}Active{% else %}Deactivated{% endif %}</span></td>
+          <td>
+            {% if perms.auth.change_user %}
+              <form class="inline-form" method="post" action="{% url 'dashboard:customer_toggle' c.pk %}">
+                {% csrf_token %}
+                <button class="btn btn-secondary btn-sm" type="submit">{% if c.is_active %}Deactivate{% else %}Activate{% endif %}</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}<tr><td colspan="7" class="muted">No customers found.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  {% include "components/_pagination.html" %}
+{% endblock %}

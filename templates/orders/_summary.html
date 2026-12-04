@@ -1,0 +1,15 @@
+{% load shop_extras %}
+<section class="card">
+  <h2>Items</h2>
+  <div class="table-wrap" style="border:0">
+    <table>
+      <thead><tr><th>Product</th><th class="num">Unit price</th><th class="num">Qty</th><th class="num">Line total</th></tr></thead>
+      <tbody>
+        {% for item in items %}
+          <tr><td>{{ item.product_name }} <span class="muted small">({{ item.sku }})</span></td><td class="num">{{ item.unit_price|money }}</td><td class="num">{{ item.quantity }}</td><td class="num">{{ item.line_total|money }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="totals"><span>Total</span><span>{{ order.total_amount|money }}</span></div>
+</section>
