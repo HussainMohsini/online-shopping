@@ -137,6 +137,9 @@ Tests use a fast password hasher via `core.test_runner.ShopTestRunner` and a fil
 | Browse, search, cart, checkout | yes | yes |
 | View / cancel / refund-request **own** orders | yes (others' orders return 404) | n/a |
 | Dashboard `/manage/`, Django Admin | no (403) | per permission |
+| Login landing | storefront `/` | `/manage/` (unless `?next=` is safe) |
+
+Administrators also get inventory, reports (CSV), store settings, activity logs, featured products, category images, delivery-address book for customers, and password reset via email (console backend in DEBUG). Order workflow stays the existing FSM (`PENDING_PAYMENT` → `PAID` → `CONFIRMED` → `DELIVERED` → `COMPLETED`, plus cancel/refund) — not a separate “shipped” status alphabet.
 
 Administrator authorization uses Django's built-in permissions. The **Administrators** group (maintained by a
 `post_migrate` hook in `accounts/signals.py`) grants add/change/view on products and categories, view/change on orders

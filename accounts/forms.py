@@ -2,7 +2,7 @@ from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
 
-from .models import Profile
+from .models import DeliveryAddress, Profile
 
 User = get_user_model()
 
@@ -60,4 +60,21 @@ class ProfileForm(forms.ModelForm):
             "region",
             "postal_code",
             "country",
+        )
+
+
+class DeliveryAddressForm(forms.ModelForm):
+    class Meta:
+        model = DeliveryAddress
+        fields = (
+            "label",
+            "recipient_name",
+            "phone",
+            "address_line1",
+            "address_line2",
+            "city",
+            "region",
+            "postal_code",
+            "country",
+            "is_default",
         )

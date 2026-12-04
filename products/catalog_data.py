@@ -345,6 +345,9 @@ CATEGORIES = [
 
 VARIANTS_PER_TYPE = 10
 
+# Storefront catalogue prices are half the original demo ranges (more realistic AFN).
+PRICE_SCALE = 0.5
+
 
 def round_afn(value):
     """Round to a price a shopkeeper would actually set."""
@@ -372,7 +375,7 @@ def build_catalog(count):
             "category": cat,
             "sku": sku,
             "name": name,
-            "price": round_afn(rng.uniform(low, high)),
+            "price": round_afn(rng.uniform(low, high) * PRICE_SCALE),
             "stock": stock,
             "description": f"{name}. {cat.blurb}\nBrand: {brand}. Option: {option}.",
             "photo_type": type_name,

@@ -1,0 +1,61 @@
+{% extends "dashboard/base.html" %}
+{% load shop_extras %}
+{% block dash_title %}Customer {{ customer.username }}{% endblock %}
+{% block dash_content %}
+  <div class="page-head">
+    <h1>{{ customer.get_full_name|default:customer.username }}</h1>
+    {% if perms.auth.change_user %}
+      <form class="inline-form" method="post" action="{% url 'dashboard:customer_toggle' customer.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <button class="btn btn-secondary" type="submit">{% if customer.is_active %}Deactivate account{% else %}Activate account{% endif %}</button>
+      </form>
+    {% endif %}
+  </div>
+  <div class="grid-2">
+    <section class="card">
+      <h2>Profile</h2>
+      <dl class="kv">
+        <dt>Username</dt><dd>{{ customer.username }}</dd>
+        <dt>Email</dt><dd>{{ customer.email|default:"—" }}</dd>
+        <dt>Joined</dt><dd>{{ customer.date_joined|date:"Y-m-d H:i" }}</dd>
+        <dt>Status</dt><dd>{% if customer.is_active %}Active{% else %}Deactivated{% endif %}</dd>
+        <dt>Phone</dt><dd>{{ profile.phone|default:"—" }}</dd>
+        <dt>Address</dt>
+        <dd>
+          {% if profile %}
+            {{ profile.address_line1 }}{% if profile.address_line2 %}, {{ profile.address_line2 }}{% endif %}<br>
+            {{ profile.city }} {{ profile.postal_code }} {{ profile.region }} {{ profile.country }}
+          {% else %}—{% endif %}
+        </dd>
+      </dl>
+      <p class="muted small">Passwords are never shown.</p>
+    </section>
+    <section class="card">
+      <h2>Saved delivery addresses</h2>
+      {% for a in addresses %}
+        <div style="padding:.4rem 0;border-bottom:1px solid var(--c-border)">
+          <strong>{{ a.label|default:a.recipient_name }}</strong>{% if a.is_default %} <span class="badge badge-info">Default</span>{% endif %}<br>
+          <span class="small">{{ a.recipient_name }} · {{ a.phone }}</span><br>
+          <span class="muted small">{{ a.address_line1 }}, {{ a.city }} {{ a.postal_code }}</span>
+        </div>
+      {% empty %}<p class="muted">No saved addresses.</p>{% endfor %}
+    </section>
+  </div>
+  <section class="card" style="margin-top:1rem">
+    <h2>Order history</h2>
+    <div class="table-wrap" style="border:0"><table>
+      <thead><tr><th>Number</th><th>Placed</th><th>State</th><th class="num">Total</th></tr></thead>
+      <tbody>
+        {% for o in orders %}
+          <tr>
+            <td><a href="{% url 'dashboard:order_detail' o.number %}">{{ o.number }}</a></td>
+            <td>{{ o.created_at|date:"Y-m-d H:i" }}</td>
+            <td><span class="{{ o.state|badge_class }}">{{ o.get_state_display }}</span></td>
+            <td class="num">{{ o.total_amount|money }}</td>
+          </tr>
+        {% empty %}<tr><td colspan="4" class="muted">No orders.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+{% endblock %}

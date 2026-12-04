@@ -231,6 +231,14 @@ dl.kv dd { margin: 0; }
 .stat .value { font-size: 1.6rem; font-weight: 700; }
 .stat .label { color: var(--c-muted); font-size: .85rem; }
 .row-actions { display: flex; gap: .4rem; flex-wrap: wrap; }
+.bar-chart { display: flex; flex-direction: column; gap: .45rem; }
+.bar-row { display: grid; grid-template-columns: minmax(7rem, 9rem) 1fr auto; gap: .5rem; align-items: center; }
+.bar-track { height: .65rem; background: var(--c-bg); border-radius: 999px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--c-primary); border-radius: 999px; min-width: 2px; }
+.bar-value { font-size: .85rem; color: var(--c-muted); white-space: nowrap; }
+.btn-danger { background: var(--c-danger); color: #fff; border-color: var(--c-danger); }
+.btn-danger:hover { filter: brightness(.95); text-decoration: none; }
+.badge-info { background: var(--c-info-bg); color: var(--c-info); }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--c-border); background: var(--c-surface); padding: 1.25rem 0; color: var(--c-muted); font-size: .9rem; }

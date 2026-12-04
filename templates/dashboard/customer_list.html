@@ -13,17 +13,21 @@
     <tbody>
       {% for c in page.object_list %}
         <tr>
-          <td>{{ c.username }}</td><td>{{ c.get_full_name|default:"-" }}</td><td>{{ c.email }}</td>
+          <td><a href="{% url 'dashboard:customer_detail' c.pk %}">{{ c.username }}</a></td>
+          <td>{{ c.get_full_name|default:"-" }}</td><td>{{ c.email }}</td>
           <td>{{ c.date_joined|date:"Y-m-d" }}</td>
-          <td class="num">{% if c.order_count %}<a href="{% url 'dashboard:order_list' %}?q={{ c.username|urlencode }}">{{ c.order_count }}</a>{% else %}0{% endif %}</td>
+          <td class="num">{{ c.order_count }}</td>
           <td><span class="badge {% if c.is_active %}badge-success{% else %}badge-neutral{% endif %}">{% if c.is_active %}Active{% else %}Deactivated{% endif %}</span></td>
           <td>
-            {% if perms.auth.change_user %}
-              <form class="inline-form" method="post" action="{% url 'dashboard:customer_toggle' c.pk %}">
-                {% csrf_token %}
-                <button class="btn btn-secondary btn-sm" type="submit">{% if c.is_active %}Deactivate{% else %}Activate{% endif %}</button>
-              </form>
-            {% endif %}
+            <div class="row-actions">
+              <a class="btn btn-secondary btn-sm" href="{% url 'dashboard:customer_detail' c.pk %}">View</a>
+              {% if perms.auth.change_user %}
+                <form class="inline-form" method="post" action="{% url 'dashboard:customer_toggle' c.pk %}">
+                  {% csrf_token %}
+                  <button class="btn btn-secondary btn-sm" type="submit">{% if c.is_active %}Deactivate{% else %}Activate{% endif %}</button>
+                </form>
+              {% endif %}
+            </div>
           </td>
         </tr>
       {% empty %}<tr><td colspan="7" class="muted">No customers found.</td></tr>{% endfor %}

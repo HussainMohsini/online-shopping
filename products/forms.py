@@ -83,6 +83,7 @@ class ProductForm(forms.ModelForm):
             "stock",
             "image",
             "is_active",
+            "is_featured",
         )
         widgets = {"description": forms.Textarea(attrs={"rows": 5})}
 
@@ -97,5 +98,5 @@ class ProductForm(forms.ModelForm):
 class CategoryForm(forms.ModelForm):
     class Meta:
         model = Category
-        fields = ("name", "description", "is_active")
+        fields = ("name", "description", "image", "is_active")
         widgets = {"description": forms.Textarea(attrs={"rows": 3})}

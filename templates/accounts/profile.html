@@ -20,4 +20,30 @@
     </div>
     <div class="form-actions"><button class="btn" type="submit">Save changes</button></div>
   </form>
+
+  <section class="card" style="margin-top:1.25rem">
+    <h2>Saved delivery addresses</h2>
+    {% for a in addresses %}
+      <div style="display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid var(--c-border)">
+        <div>
+          <strong>{{ a.label|default:a.recipient_name }}</strong>
+          {% if a.is_default %}<span class="badge badge-info">Default</span>{% endif %}<br>
+          <span class="small">{{ a.recipient_name }} · {{ a.phone }}</span><br>
+          <span class="muted small">{{ a.address_line1 }}, {{ a.city }} {{ a.postal_code }} {{ a.country }}</span>
+        </div>
+        <div class="row-actions">
+          {% if not a.is_default %}
+            <form method="post" action="{% url 'accounts:address_set_default' a.pk %}">{% csrf_token %}<button class="btn btn-secondary btn-sm" type="submit">Make default</button></form>
+          {% endif %}
+          <form method="post" action="{% url 'accounts:address_delete' a.pk %}" onsubmit="return confirm('Remove this address?');">{% csrf_token %}<button class="btn btn-danger btn-sm" type="submit">Remove</button></form>
+        </div>
+      </div>
+    {% empty %}<p class="muted">No saved addresses yet.</p>{% endfor %}
+    <h3 style="margin-top:1rem">Add address</h3>
+    <form method="post" action="{% url 'accounts:address_create' %}" novalidate>
+      {% csrf_token %}
+      {% with form=address_form %}{% include "components/_form.html" %}{% endwith %}
+      <button class="btn" type="submit">Save address</button>
+    </form>
+  </section>
 {% endblock %}

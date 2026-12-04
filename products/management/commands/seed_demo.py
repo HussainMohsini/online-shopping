@@ -13,17 +13,17 @@ User = get_user_model()
 
 CATALOGUE = {
     "Electronics": [
-        ("EL-1001", "Wireless Headphones", "4200", 25, "Wireless Headphones"),
-        ("EL-1002", "USB-C Charger 65W", "2400", 40, "Wall Charger"),
-        ("EL-1003", "Portable Speaker", "3100", 3, "Bluetooth Speaker"),
+        ("EL-1001", "Wireless Headphones", "2100", 25, "Wireless Headphones"),
+        ("EL-1002", "USB-C Charger 65W", "1200", 40, "Wall Charger"),
+        ("EL-1003", "Portable Speaker", "1550", 3, "Bluetooth Speaker"),
     ],
     "Home & Kitchen": [
-        ("HK-2001", "Ceramic Mug Set", "1300", 60, "Dinner Set"),
-        ("HK-2002", "Stainless Water Bottle", "1600", 35, "Thermos Flask"),
+        ("HK-2001", "Ceramic Mug Set", "650", 60, "Dinner Set"),
+        ("HK-2002", "Stainless Water Bottle", "800", 35, "Thermos Flask"),
     ],
     "Books": [
-        ("BK-3001", "Learning Python", "2800", 15, "School Textbook"),
-        ("BK-3002", "Django for Professionals", "2900", 0, "School Textbook"),
+        ("BK-3001", "Learning Python", "1400", 15, "School Textbook"),
+        ("BK-3002", "Django for Professionals", "1450", 0, "School Textbook"),
     ],
 }
 

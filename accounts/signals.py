@@ -13,8 +13,9 @@ ADMIN_GROUP_NAME = "Administrators"
 # Orders/payments/refunds are deliberately not add/delete-able: they are only
 # created and mutated through the FSM and payment services.
 ADMIN_GROUP_PERMISSIONS = [
-    ("products", "category", ("add", "change", "view")),
-    ("products", "product", ("add", "change", "view")),
+    ("products", "category", ("add", "change", "delete", "view")),
+    ("products", "product", ("add", "change", "delete", "view")),
+    ("products", "stockadjustment", ("add", "view")),
     ("orders", "order", ("change", "view")),
     ("orders", "orderitem", ("view",)),
     ("orders", "orderstatushistory", ("view",)),
@@ -22,6 +23,8 @@ ADMIN_GROUP_PERMISSIONS = [
     ("payments", "payment", ("view",)),
     ("payments", "refund", ("change", "view")),
     ("auth", "user", ("change", "view")),
+    ("dashboard", "adminactionlog", ("view",)),
+    ("dashboard", "shopsettings", ("change", "view")),
 ]
 
 
@@ -46,9 +49,8 @@ def ensure_administrators_group():
 
 @receiver(post_migrate)
 def create_administrators_group(sender, app_config=None, **kwargs):
-    # Run once, after the last model-bearing project app (see INSTALLED_APPS)
-    # has been migrated, so every permission it references exists.
-    if app_config is None or app_config.label != "payments":
+    # Run after the last model-bearing project app so every permission exists.
+    if app_config is None or app_config.label != "dashboard":
         return
     for config in global_apps.get_app_configs():
         if config.models_module is not None:

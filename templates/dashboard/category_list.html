@@ -6,25 +6,32 @@
     {% if perms.products.add_category %}<a class="btn" href="{% url 'dashboard:category_create' %}">New category</a>{% endif %}
   </div>
   <div class="table-wrap"><table>
-    <thead><tr><th>Name</th><th class="num">Products</th><th>Status</th><th></th></tr></thead>
+    <thead><tr><th></th><th>Name</th><th class="num">Products</th><th>Status</th><th></th></tr></thead>
     <tbody>
       {% for c in page.object_list %}
         <tr>
+          <td>{% if c.image %}<img src="{{ c.image.url }}" alt="" width="40" height="40" style="object-fit:cover;border-radius:6px">{% endif %}</td>
           <td>{{ c.name }}</td><td class="num">{{ c.product_count }}</td>
           <td><span class="badge {% if c.is_active %}badge-success{% else %}badge-neutral{% endif %}">{% if c.is_active %}Active{% else %}Inactive{% endif %}</span></td>
           <td>
-            {% if perms.products.change_category %}
-              <div class="row-actions">
+            <div class="row-actions">
+              {% if perms.products.change_category %}
                 <a class="btn btn-secondary btn-sm" href="{% url 'dashboard:category_edit' c.pk %}">Edit</a>
                 <form class="inline-form" method="post" action="{% url 'dashboard:category_toggle' c.pk %}">
                   {% csrf_token %}
                   <button class="btn btn-secondary btn-sm" type="submit">{% if c.is_active %}Deactivate{% else %}Activate{% endif %}</button>
                 </form>
-              </div>
-            {% endif %}
+              {% endif %}
+              {% if perms.products.delete_category %}
+                <form class="inline-form" method="post" action="{% url 'dashboard:category_delete' c.pk %}" onsubmit="return confirm('Delete category {{ c.name|escapejs }}?');">
+                  {% csrf_token %}
+                  <button class="btn btn-danger btn-sm" type="submit" {% if c.product_count %}title="Remove products first"{% endif %}>Delete</button>
+                </form>
+              {% endif %}
+            </div>
           </td>
         </tr>
-      {% empty %}<tr><td colspan="4" class="muted">No categories yet.</td></tr>{% endfor %}
+      {% empty %}<tr><td colspan="5" class="muted">No categories yet.</td></tr>{% endfor %}
     </tbody>
   </table></div>
   {% include "components/_pagination.html" %}

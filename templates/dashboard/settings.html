@@ -1,0 +1,12 @@
+{% extends "dashboard/base.html" %}
+{% block dash_title %}Store settings{% endblock %}
+{% block dash_content %}
+  <h1>Store settings</h1>
+  <p class="muted">These values override environment defaults for storefront display. Secrets and database config stay in `.env`.</p>
+  <form class="card" method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {% include "components/_form.html" %}
+    {% if shop.logo %}<p class="small">Current logo: <img src="{{ shop.logo.url }}" alt="" height="48"></p>{% endif %}
+    <div class="form-actions"><button class="btn" type="submit">Save settings</button></div>
+  </form>
+{% endblock %}

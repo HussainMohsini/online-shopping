@@ -33,6 +33,10 @@ DASHBOARD_GET_URLS = [
     "dashboard:refund_list",
     "dashboard:payment_list",
     "dashboard:customer_list",
+    "dashboard:inventory",
+    "dashboard:reports",
+    "dashboard:activity",
+    "dashboard:settings",
 ]
 
 
@@ -297,12 +301,17 @@ class DashboardCatalogueTests(TestCase):
         product.refresh_from_db()
         self.assertTrue(product.is_active)
 
-    def test_there_is_no_product_delete_route(self):
+    def test_product_delete_requires_confirmation_post(self):
         product = make_product()
         self.assertEqual(
-            self.client.post(f"/manage/products/{product.pk}/delete/").status_code, 404
+            self.client.get(reverse("dashboard:product_delete", args=[product.pk])).status_code,
+            405,
         )
-        self.assertTrue(Product.objects.filter(pk=product.pk).exists())
+        self.assertEqual(
+            self.client.post(reverse("dashboard:product_delete", args=[product.pk])).status_code,
+            302,
+        )
+        self.assertFalse(Product.objects.filter(pk=product.pk).exists())
 
     def test_category_management(self):
         response = self.client.post(

@@ -319,6 +319,16 @@ def checkout(user, delivery):
     """
     from cart.models import CartItem
 
+    try:
+        from dashboard.models import ShopSettings
+
+        if not ShopSettings.load().store_is_open:
+            raise CheckoutError("The store is temporarily closed. Please try again later.")
+    except CheckoutError:
+        raise
+    except Exception:
+        pass
+
     initial_state = fsm.next_state(State.CART, Event.ORDER)
     with transaction.atomic():
         cart_items = list(CartItem.objects.filter(cart__user=user).order_by("product_id"))

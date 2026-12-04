@@ -1,0 +1,75 @@
+{% extends "dashboard/base.html" %}
+{% load shop_extras %}
+{% block dash_title %}Reports{% endblock %}
+{% block dash_content %}
+  <div class="page-head">
+    <h1>Reports &amp; analytics</h1>
+    <a class="btn btn-secondary" href="{% url 'dashboard:reports_export' %}?{{ request.GET.urlencode }}">Export sales CSV</a>
+  </div>
+  <form class="card" method="get" style="margin-bottom:1rem">
+    <div class="filters">
+      <div class="field"><label for="{{ form.date_from.id_for_label }}">From</label>{{ form.date_from }}</div>
+      <div class="field"><label for="{{ form.date_to.id_for_label }}">To</label>{{ form.date_to }}</div>
+      <div class="field"><label for="{{ form.period.id_for_label }}">Bucket</label>{{ form.period }}</div>
+      <div><button class="btn" type="submit">Update</button></div>
+    </div>
+  </form>
+  <div class="stat-grid">
+    <div class="stat"><div class="value">{{ total_revenue|money }}</div><div class="label">Sales in range</div></div>
+    <div class="stat"><div class="value">{{ total_orders }}</div><div class="label">Paid-pipeline orders</div></div>
+    <div class="stat"><div class="value">{{ new_customers }}</div><div class="label">New customers</div></div>
+  </div>
+  <div class="grid-2">
+    <section class="card">
+      <h2>Sales by {{ period }}</h2>
+      <div class="bar-chart">
+        {% for row in sales_series %}
+          <div class="bar-row">
+            <span class="bar-label">{{ row.bucket|date:"Y-m-d" }}</span>
+            <span class="bar-track"><span class="bar-fill" style="width:{% widthratio row.order_count total_orders 100 %}%"></span></span>
+            <span class="bar-value">{{ row.order_count }} · {{ row.revenue|money }}</span>
+          </div>
+        {% empty %}<p class="muted">No sales in this range.</p>{% endfor %}
+      </div>
+    </section>
+    <section class="card">
+      <h2>Customer registrations</h2>
+      {% for row in registrations %}
+        <div style="display:flex;justify-content:space-between;padding:.25rem 0">
+          <span>{{ row.bucket|date:"Y-m-d" }}</span><span>{{ row.count }}</span>
+        </div>
+      {% empty %}<p class="muted">No registrations in this range.</p>{% endfor %}
+    </section>
+  </div>
+  <div class="grid-2" style="margin-top:1rem">
+    <section class="card">
+      <h2>Best-selling products</h2>
+      {% for p in best_products %}
+        <div style="display:flex;justify-content:space-between;padding:.25rem 0">
+          <span>{{ p.product_name }} <span class="muted">({{ p.sku }})</span></span>
+          <span>{{ p.units_sold }} · {{ p.sales_total|money }}</span>
+        </div>
+      {% empty %}<p class="muted">No sales.</p>{% endfor %}
+    </section>
+    <section class="card">
+      <h2>Best-performing categories</h2>
+      {% for c in best_categories %}
+        <div style="display:flex;justify-content:space-between;padding:.25rem 0">
+          <span>{{ c.product__category__name|default:"(uncategorised)" }}</span>
+          <span>{{ c.units_sold }} units</span>
+        </div>
+      {% empty %}<p class="muted">No sales.</p>{% endfor %}
+    </section>
+  </div>
+  <section class="card" style="margin-top:1rem">
+    <h2>Inventory snapshot</h2>
+    <div class="table-wrap" style="border:0"><table>
+      <thead><tr><th>Product</th><th>Category</th><th class="num">Stock</th></tr></thead>
+      <tbody>
+        {% for p in inventory_rows %}
+          <tr><td>{{ p.name }}</td><td>{{ p.category.name }}</td><td class="num">{{ p.stock }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+{% endblock %}

@@ -4,13 +4,19 @@
   <div class="dash">
     <nav class="dash-nav" aria-label="Administration">
       {% with name=request.resolver_match.url_name %}
-        <a href="{% url 'dashboard:index' %}" class="{% if name == 'index' %}active{% endif %}">Overview</a>
-        {% if perms.orders.view_order %}<a href="{% url 'dashboard:order_list' %}" class="{% if 'order' in name %}active{% endif %}">Orders</a>{% endif %}
-        {% if perms.payments.view_refund %}<a href="{% url 'dashboard:refund_list' %}" class="{% if 'refund' in name %}active{% endif %}">Refunds</a>{% endif %}
-        {% if perms.payments.view_payment %}<a href="{% url 'dashboard:payment_list' %}" class="{% if 'payment' in name %}active{% endif %}">Payments</a>{% endif %}
+        <a href="{% url 'dashboard:index' %}" class="{% if name == 'index' %}active{% endif %}">Dashboard</a>
         {% if perms.products.view_product %}<a href="{% url 'dashboard:product_list' %}" class="{% if 'product' in name %}active{% endif %}">Products</a>{% endif %}
         {% if perms.products.view_category %}<a href="{% url 'dashboard:category_list' %}" class="{% if 'category' in name %}active{% endif %}">Categories</a>{% endif %}
+        {% if perms.orders.view_order %}<a href="{% url 'dashboard:order_list' %}" class="{% if name == 'order_list' or name == 'order_detail' or name == 'order_action' %}active{% endif %}">Orders</a>{% endif %}
         {% if perms.auth.view_user %}<a href="{% url 'dashboard:customer_list' %}" class="{% if 'customer' in name %}active{% endif %}">Customers</a>{% endif %}
+        {% if perms.products.view_product %}<a href="{% url 'dashboard:inventory' %}" class="{% if 'inventory' in name %}active{% endif %}">Inventory</a>{% endif %}
+        {% if perms.orders.view_order %}<a href="{% url 'dashboard:reports' %}" class="{% if 'report' in name %}active{% endif %}">Reports</a>{% endif %}
+        {% if perms.payments.view_refund %}<a href="{% url 'dashboard:refund_list' %}" class="{% if 'refund' in name %}active{% endif %}">Refunds</a>{% endif %}
+        {% if perms.payments.view_payment %}<a href="{% url 'dashboard:payment_list' %}" class="{% if 'payment' in name %}active{% endif %}">Payments</a>{% endif %}
+        {% if perms.dashboard.view_adminactionlog %}<a href="{% url 'dashboard:activity' %}" class="{% if name == 'activity' %}active{% endif %}">Activity logs</a>{% endif %}
+        {% if perms.dashboard.change_shopsettings %}<a href="{% url 'dashboard:settings' %}" class="{% if name == 'settings' %}active{% endif %}">Store settings</a>{% endif %}
+        <a href="{% url 'accounts:profile' %}">My profile</a>
+        <a href="{% url 'products:home' %}">Storefront</a>
         <a href="{% url 'admin:index' %}">Django admin</a>
       {% endwith %}
     </nav>

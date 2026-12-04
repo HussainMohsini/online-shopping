@@ -23,6 +23,7 @@
       </form>
       <button class="btn btn-secondary nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-links">Menu</button>
       <ul class="nav-links" id="nav-links" data-nav-links>
+        <li><a href="{% url 'products:home' %}">Home</a></li>
         <li><a href="{% url 'products:list' %}">Products</a></li>
         {% if user.is_authenticated %}
           <li>
@@ -30,7 +31,7 @@
           </li>
           <li><a href="{% url 'orders:list' %}">My orders</a></li>
           {% if user.is_staff %}<li><a href="{% url 'dashboard:index' %}">Dashboard</a></li>{% endif %}
-          <li><a href="{% url 'accounts:profile' %}">{{ user.get_username }}</a></li>
+          <li><a href="{% url 'accounts:profile' %}">My profile</a></li>
           <li>
             <form class="inline-form" method="post" action="{% url 'accounts:logout' %}">
               {% csrf_token %}

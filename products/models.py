@@ -29,6 +29,14 @@ class Category(models.Model):
     name = models.CharField(max_length=100, unique=True)
     slug = models.SlugField(max_length=100, unique=True, editable=False)
     description = models.TextField(blank=True)
+    image = models.ImageField(
+        upload_to="categories/%Y/%m/",
+        blank=True,
+        validators=[
+            FileExtensionValidator(["jpg", "jpeg", "png", "webp", "gif"]),
+            validate_image_size,
+        ],
+    )
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -86,6 +94,10 @@ class Product(models.Model):
     image_credit = models.CharField(max_length=300, blank=True, editable=False)
     image_source_url = models.URLField(max_length=500, blank=True, editable=False)
     is_active = models.BooleanField(default=True)
+    is_featured = models.BooleanField(
+        default=False,
+        help_text="Featured products are preferred on the storefront home page.",
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -96,7 +108,10 @@ class Product(models.Model):
         constraints = [
             models.CheckConstraint(condition=Q(price__gt=0), name="product_price_positive"),
         ]
-        indexes = [models.Index(fields=["is_active", "category"])]
+        indexes = [
+            models.Index(fields=["is_active", "category"]),
+            models.Index(fields=["is_featured", "is_active"]),
+        ]
 
     def __str__(self):
         return f"{self.name} ({self.sku})"
@@ -116,3 +131,36 @@ class Product(models.Model):
     @property
     def is_low_stock(self):
         return 0 < self.stock <= settings.LOW_STOCK_THRESHOLD
+
+
+class StockAdjustment(models.Model):
+    """Audit trail for inventory changes made by administrators."""
+
+    class Reason(models.TextChoices):
+        MANUAL = "manual", "Manual adjustment"
+        RECEIVED = "received", "Stock received"
+        CORRECTION = "correction", "Correction"
+        DAMAGED = "damaged", "Damaged / written off"
+        OTHER = "other", "Other"
+
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="stock_adjustments")
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="stock_adjustments",
+    )
+    delta = models.IntegerField(help_text="Positive adds stock; negative removes stock.")
+    stock_before = models.PositiveIntegerField()
+    stock_after = models.PositiveIntegerField()
+    reason = models.CharField(max_length=20, choices=Reason.choices, default=Reason.MANUAL)
+    note = models.CharField(max_length=255, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("-created_at",)
+
+    def __str__(self):
+        sign = "+" if self.delta >= 0 else ""
+        return f"{self.product.sku}: {sign}{self.delta} → {self.stock_after}"

@@ -8,9 +8,18 @@ from .models import Category, Product
 
 
 def home(request):
-    products = Product.objects.available().select_related("category").order_by("-created_at")[:8]
+    available = Product.objects.available().select_related("category")
+    featured = list(available.filter(is_featured=True).order_by("-updated_at", "name")[:8])
+    if len(featured) < 8:
+        exclude_ids = [p.pk for p in featured]
+        featured.extend(
+            list(
+                available.exclude(pk__in=exclude_ids)
+                .order_by("-created_at")[: 8 - len(featured)]
+            )
+        )
     categories = Category.objects.filter(is_active=True)
-    context = {"products": products, "categories": categories}
+    context = {"products": featured, "categories": categories}
     return render(request, "products/home.html", context)
 
 

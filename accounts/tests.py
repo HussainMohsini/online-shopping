@@ -91,6 +91,14 @@ class LoginLogoutTests(TestCase):
         self.assertRedirects(good, reverse("products:home"))
         self.assertEqual(int(self.client.session["_auth_user_id"]), self.user.pk)
 
+    def test_administrator_login_redirects_to_dashboard(self):
+        admin = make_admin("boss")
+        response = self.client.post(
+            reverse("accounts:login"), {"username": "boss", "password": PASSWORD}
+        )
+        self.assertRedirects(response, reverse("dashboard:index"))
+        self.assertEqual(int(self.client.session["_auth_user_id"]), admin.pk)
+
     def test_inactive_user_cannot_log_in(self):
         self.user.is_active = False
         self.user.save()
@@ -191,7 +199,19 @@ class RolesTests(TestCase):
     def test_administrators_group_has_expected_permissions(self):
         group = ensure_administrators_group()
         codenames = set(group.permissions.values_list("codename", flat=True))
-        self.assertTrue({"add_product", "change_order", "change_refund", "view_user"} <= codenames)
+        self.assertTrue(
+            {
+                "add_product",
+                "delete_product",
+                "change_order",
+                "change_refund",
+                "view_user",
+                "view_adminactionlog",
+                "change_shopsettings",
+                "add_stockadjustment",
+            }
+            <= codenames
+        )
         # Orders, payments and refunds cannot be created or deleted by hand.
         for forbidden in (
             "add_order",

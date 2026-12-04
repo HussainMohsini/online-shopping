@@ -10,7 +10,9 @@
     <div class="filters">
       <div class="field"><label for="{{ form.q.id_for_label }}">Search</label>{{ form.q }}</div>
       <div class="field"><label for="{{ form.active.id_for_label }}">Status</label>{{ form.active }}</div>
-      <div class="field checkbox-field"><label for="{{ form.low_stock.id_for_label }}">{{ form.low_stock }} Low stock only</label></div>
+      <div class="field checkbox-field"><label for="{{ form.low_stock.id_for_label }}">{{ form.low_stock }} Low stock</label></div>
+      <div class="field checkbox-field"><label for="{{ form.out_of_stock.id_for_label }}">{{ form.out_of_stock }} Out of stock</label></div>
+      <div class="field checkbox-field"><label for="{{ form.featured.id_for_label }}">{{ form.featured }} Featured</label></div>
       <div><button class="btn" type="submit">Filter</button></div>
     </div>
   </form>
@@ -19,7 +21,8 @@
     <tbody>
       {% for p in page.object_list %}
         <tr>
-          <td>{{ p.name }}</td><td>{{ p.sku }}</td><td>{{ p.category.name }}</td>
+          <td>{{ p.name }}{% if p.is_featured %} <span class="badge badge-info">Featured</span>{% endif %}</td>
+          <td>{{ p.sku }}</td><td>{{ p.category.name }}</td>
           <td class="num">{{ p.price|money }}</td>
           <td class="num">{{ p.stock }}</td>
           <td><span class="badge {% if p.is_active %}badge-success{% else %}badge-neutral{% endif %}">{% if p.is_active %}Active{% else %}Inactive{% endif %}</span></td>
@@ -30,6 +33,12 @@
                 <form class="inline-form" method="post" action="{% url 'dashboard:product_toggle' p.pk %}">
                   {% csrf_token %}
                   <button class="btn btn-secondary btn-sm" type="submit">{% if p.is_active %}Deactivate{% else %}Activate{% endif %}</button>
+                </form>
+              {% endif %}
+              {% if perms.products.delete_product %}
+                <form class="inline-form" method="post" action="{% url 'dashboard:product_delete' p.pk %}" onsubmit="return confirm('Delete {{ p.name|escapejs }}? This cannot be undone.');">
+                  {% csrf_token %}
+                  <button class="btn btn-danger btn-sm" type="submit">Delete</button>
                 </form>
               {% endif %}
             </div>

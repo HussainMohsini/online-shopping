@@ -36,6 +36,37 @@ class Profile(AddressFields):
         return f"Profile of {self.user.get_username()}"
 
 
+class DeliveryAddress(AddressFields):
+    """Saved delivery address for a customer (address book)."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="delivery_addresses"
+    )
+    label = models.CharField(max_length=80, blank=True, help_text="e.g. Home, Office")
+    recipient_name = models.CharField(max_length=120)
+    phone = models.CharField(max_length=32, blank=True, validators=[phone_validator])
+    is_default = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("-is_default", "-updated_at")
+        verbose_name_plural = "delivery addresses"
+
+    def __str__(self):
+        base = self.label or self.recipient_name
+        return f"{base} ({self.user.get_username()})"
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        if self.is_default:
+            (
+                DeliveryAddress.objects.filter(user=self.user, is_default=True)
+                .exclude(pk=self.pk)
+                .update(is_default=False)
+            )
+
+
 def get_profile(user):
     """Return the user's profile, creating it if it does not exist yet."""
     profile, _ = Profile.objects.get_or_create(user=user)

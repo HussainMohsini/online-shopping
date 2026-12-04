@@ -1,0 +1,52 @@
+{% extends "dashboard/base.html" %}
+{% load shop_extras %}
+{% block dash_title %}Inventory{% endblock %}
+{% block dash_content %}
+  <h1>Inventory</h1>
+  <p class="muted">Low-stock threshold: {{ low_stock_threshold }}. Checkout still refuses overselling; cancellations restore stock.</p>
+  <div class="grid-2">
+    <form class="card" method="get">
+      <h2>Filter stock</h2>
+      <div class="filters">
+        <div class="field"><label for="{{ form.q.id_for_label }}">Search</label>{{ form.q }}</div>
+        <div class="field"><label for="{{ form.stock_filter.id_for_label }}">Stock</label>{{ form.stock_filter }}</div>
+        <div><button class="btn" type="submit">Apply</button></div>
+      </div>
+    </form>
+    {% if perms.products.add_stockadjustment %}
+      <form class="card" method="post" action="{% url 'dashboard:inventory_adjust' %}">
+        <h2>Adjust stock</h2>
+        {% csrf_token %}
+        {% with form=adjust_form %}{% include "components/_form.html" %}{% endwith %}
+        <button class="btn" type="submit">Record adjustment</button>
+      </form>
+    {% endif %}
+  </div>
+  <div class="table-wrap" style="margin-top:1rem"><table>
+    <thead><tr><th>Product</th><th>SKU</th><th>Category</th><th class="num">Stock</th><th></th></tr></thead>
+    <tbody>
+      {% for p in page.object_list %}
+        <tr>
+          <td>{{ p.name }}</td><td>{{ p.sku }}</td><td>{{ p.category.name }}</td>
+          <td class="num"><span class="badge {% if p.stock == 0 %}badge-danger{% elif p.stock <= low_stock_threshold %}badge-warning{% else %}badge-success{% endif %}">{{ p.stock }}</span></td>
+          <td>{% if perms.products.change_product %}<a class="btn btn-secondary btn-sm" href="{% url 'dashboard:product_edit' p.pk %}">Edit</a>{% endif %}</td>
+        </tr>
+      {% empty %}<tr><td colspan="5" class="muted">No products.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  {% include "components/_pagination.html" %}
+  <section class="card" style="margin-top:1rem">
+    <h2>Recent adjustments</h2>
+    {% for a in adjustments %}
+      <div class="small" style="padding:.35rem 0;border-bottom:1px solid var(--c-border)">
+        <strong>{{ a.product.sku }}</strong>
+        {{ a.delta|stringformat:"+d" }}
+        ({{ a.stock_before }} → {{ a.stock_after }})
+        · {{ a.get_reason_display }}
+        · {{ a.actor.get_username|default:"system" }}
+        · {{ a.created_at|date:"Y-m-d H:i" }}
+        {% if a.note %}<span class="muted">{{ a.note }}</span>{% endif %}
+      </div>
+    {% empty %}<p class="muted">No adjustments yet.</p>{% endfor %}
+  </section>
+{% endblock %}

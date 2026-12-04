@@ -1,0 +1,26 @@
+{% extends "dashboard/base.html" %}
+{% block dash_title %}Activity logs{% endblock %}
+{% block dash_content %}
+  <h1>Administrative activity</h1>
+  <form class="card" method="get" style="margin-bottom:1rem">
+    <div class="filters">
+      <div class="field"><label for="{{ form.q.id_for_label }}">Search</label>{{ form.q }}</div>
+      <div><button class="btn" type="submit">Search</button></div>
+    </div>
+  </form>
+  <div class="table-wrap"><table>
+    <thead><tr><th>When</th><th>Admin</th><th>Action</th><th>Object</th><th>Details</th></tr></thead>
+    <tbody>
+      {% for a in page.object_list %}
+        <tr>
+          <td class="nowrap">{{ a.created_at|date:"Y-m-d H:i" }}</td>
+          <td>{{ a.actor.get_username|default:"system" }}</td>
+          <td>{{ a.action }}</td>
+          <td>{{ a.object_repr|default:a.object_type }}</td>
+          <td class="small muted">{{ a.details }}</td>
+        </tr>
+      {% empty %}<tr><td colspan="5" class="muted">No activity yet.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  {% include "components/_pagination.html" %}
+{% endblock %}

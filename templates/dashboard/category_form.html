@@ -2,7 +2,7 @@
 {% block dash_title %}{% if category %}Edit category{% else %}New category{% endif %}{% endblock %}
 {% block dash_content %}
   <h1>{% if category %}Edit {{ category.name }}{% else %}New category{% endif %}</h1>
-  <form class="card" method="post" novalidate>
+  <form class="card" method="post" enctype="multipart/form-data" novalidate>
     {% csrf_token %}
     {% include "components/_form.html" %}
     <div class="form-actions">

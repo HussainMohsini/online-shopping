@@ -4,24 +4,32 @@
 {% block dash_content %}
   <h1>Overview</h1>
   <div class="stat-grid">
-    <div class="stat"><div class="value">{{ revenue|money }}</div><div class="label">Revenue (paid, not cancelled/refunded)</div></div>
+    <div class="stat"><div class="value">{{ revenue|money }}</div><div class="label">Total sales (paid pipeline)</div></div>
     <div class="stat"><div class="value">{{ order_count }}</div><div class="label">Total orders</div></div>
-    <div class="stat"><div class="value">{{ awaiting_action }}</div><div class="label">Orders needing fulfilment</div></div>
-    <div class="stat"><div class="value">{{ open_refunds }}</div><div class="label">Open refunds</div></div>
+    <div class="stat"><div class="value">{{ pending_orders }}</div><div class="label">Pending payment</div></div>
+    <div class="stat"><div class="value">{{ processing_orders }}</div><div class="label">Processing (paid / confirmed)</div></div>
+    <div class="stat"><div class="value">{{ delivered_orders }}</div><div class="label">Delivered / completed</div></div>
+    <div class="stat"><div class="value">{{ cancelled_orders }}</div><div class="label">Cancelled / refunded</div></div>
+    <div class="stat"><div class="value">{{ product_total }}</div><div class="label">Total products</div></div>
     <div class="stat"><div class="value">{{ product_count }}</div><div class="label">Active products</div></div>
+    <div class="stat"><div class="value">{{ out_of_stock }}</div><div class="label">Out of stock</div></div>
+    <div class="stat"><div class="value">{{ low_stock_count }}</div><div class="label">Low stock</div></div>
     <div class="stat"><div class="value">{{ customer_count }}</div><div class="label">Customers</div></div>
+    <div class="stat"><div class="value">{{ open_refunds }}</div><div class="label">Open refunds</div></div>
   </div>
 
   <div class="grid-2">
     <section class="card">
       <h2>Orders by state</h2>
-      <div class="table-wrap" style="border:0"><table>
-        <tbody>
-          {% for row in by_state %}
-            <tr><td><span class="{{ row.state|badge_class }}">{{ row.label }}</span></td><td class="num">{{ row.count }}</td></tr>
-          {% endfor %}
-        </tbody>
-      </table></div>
+      <div class="bar-chart" role="img" aria-label="Orders by state">
+        {% for row in by_state %}
+          <div class="bar-row">
+            <span class="bar-label"><span class="{{ row.state|badge_class }}">{{ row.label }}</span></span>
+            <span class="bar-track"><span class="bar-fill" style="width:{{ row.pct }}%"></span></span>
+            <span class="bar-value">{{ row.count }}</span>
+          </div>
+        {% endfor %}
+      </div>
     </section>
     <div class="stack">
       <section class="card">
@@ -38,6 +46,47 @@
             <span class="badge {% if p.stock == 0 %}badge-danger{% else %}badge-warning{% endif %}">{{ p.stock }}</span>
           </div>
         {% empty %}<p class="muted">All stocked up.</p>{% endfor %}
+      </section>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:1.25rem">
+    <section class="card">
+      <h2>Recent orders</h2>
+      <div class="table-wrap" style="border:0"><table>
+        <thead><tr><th>Number</th><th>Customer</th><th>State</th><th class="num">Total</th></tr></thead>
+        <tbody>
+          {% for o in recent_orders %}
+            <tr>
+              <td><a href="{% url 'dashboard:order_detail' o.number %}">{{ o.number }}</a></td>
+              <td>{{ o.user.get_username }}</td>
+              <td><span class="{{ o.state|badge_class }}">{{ o.get_state_display }}</span></td>
+              <td class="num">{{ o.total_amount|money }}</td>
+            </tr>
+          {% empty %}<tr><td colspan="4" class="muted">No orders yet.</td></tr>{% endfor %}
+        </tbody>
+      </table></div>
+    </section>
+    <div class="stack">
+      <section class="card">
+        <h2>Recent customers</h2>
+        {% for u in recent_customers %}
+          <div style="display:flex;justify-content:space-between;gap:1rem;padding:.25rem 0">
+            <a href="{% url 'dashboard:customer_detail' u.pk %}">{{ u.get_username }}</a>
+            <span class="muted small">{{ u.date_joined|date:"Y-m-d" }}</span>
+          </div>
+        {% empty %}<p class="muted">No customers yet.</p>{% endfor %}
+      </section>
+      <section class="card">
+        <h2>Latest administrative activity</h2>
+        {% for a in recent_actions %}
+          <div class="small" style="padding:.3rem 0;border-bottom:1px solid var(--c-border)">
+            <strong>{{ a.actor.get_username|default:"system" }}</strong>
+            {{ a.action }}
+            {% if a.object_repr %}<span class="muted">{{ a.object_repr }}</span>{% endif %}
+            <span class="muted">{{ a.created_at|date:"Y-m-d H:i" }}</span>
+          </div>
+        {% empty %}<p class="muted">No admin actions logged yet.</p>{% endfor %}
       </section>
     </div>
   </div>
