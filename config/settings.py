@@ -7,6 +7,7 @@ For local development, copy ``.env.example`` to ``.env``; it is loaded below
 """
 
 import os
+import sys
 from decimal import Decimal
 from pathlib import Path
 
@@ -70,7 +71,7 @@ INSTALLED_APPS = [
     # Project apps
     "core",
     "accounts.apps.AccountsConfig",
-    "products",
+    "products.apps.ProductsConfig",
     "cart",
     "orders",
     "payments",
@@ -251,6 +252,13 @@ UNPAID_ORDER_TTL_HOURS = int(os.environ.get("UNPAID_ORDER_TTL_HOURS", 48))
 LOW_STOCK_THRESHOLD = int(os.environ.get("LOW_STOCK_THRESHOLD", 5))
 PRODUCTS_PER_PAGE = 12
 DASHBOARD_PER_PAGE = 20
+
+# Default storefront catalogue: created on migrate (idempotent; never overwrites
+# existing SKUs). Disabled automatically during `manage.py test`.
+SEED_DEFAULT_PRODUCT_COUNT = int(os.environ.get("SEED_DEFAULT_PRODUCT_COUNT", 100))
+SEED_DEFAULT_PRODUCTS_ON_MIGRATE = env_bool("SEED_DEFAULT_PRODUCTS_ON_MIGRATE", True)
+if len(sys.argv) >= 2 and sys.argv[1] == "test":
+    SEED_DEFAULT_PRODUCTS_ON_MIGRATE = False
 
 # --- Logging ----------------------------------------------------------------
 

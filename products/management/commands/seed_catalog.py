@@ -1,10 +1,6 @@
-from django.core.management.base import BaseCommand, CommandError
-from django.db import transaction
+from django.core.management.base import BaseCommand
 
-from products import catalog_data, photos
-from products.models import Category, Product
-
-BATCH = 200
+from products import catalog_seed
 
 
 class Command(BaseCommand):
@@ -21,65 +17,17 @@ class Command(BaseCommand):
             type=int,
             default=1200,
             help="Number of catalogue products to ensure exist (max %d)."
-            % (len(catalog_data.CATEGORIES) * 8 * catalog_data.VARIANTS_PER_TYPE),
+            % catalog_seed.MAX_CATALOG,
         )
 
     def handle(self, *args, **options):
-        manifest = photos.load_manifest()
-        wanted = list(catalog_data.build_catalog(options["count"]))
-        missing = sorted(
-            {
-                manifest["types"][item["photo_type"]]["file"]
-                for item in wanted
-                if not (photos.PHOTO_DIR / manifest["types"][item["photo_type"]]["file"]).exists()
-            }
-        )
-        if missing:
-            raise CommandError(
-                f"{len(missing)} photo file(s) missing from products/photos/; "
-                "run `python manage.py fetch_product_photos` first."
-            )
+        def progress(done, total):
+            self.stdout.write(f"  processed {done}/{total}")
 
-        categories = {}
-        for spec in catalog_data.CATEGORIES:
-            categories[spec.name], _ = Category.objects.get_or_create(
-                name=spec.name, defaults={"description": spec.blurb}
-            )
-
-        existing = {p.sku: p for p in Product.objects.filter(sku__in=[w["sku"] for w in wanted])}
-        created = updated = 0
-        for start in range(0, len(wanted), BATCH):
-            with transaction.atomic():
-                for item in wanted[start : start + BATCH]:
-                    product = existing.get(item["sku"])
-                    if product is None:
-                        product = Product(
-                            name=item["name"],
-                            sku=item["sku"],
-                            description=item["description"],
-                            category=categories[item["category"].name],
-                            price=item["price"],
-                            stock=item["stock"],
-                        )
-                        photos.attach_photo(product, item["photo_type"], manifest)
-                        product.save()
-                        created += 1
-                    elif not product.image or photos.has_generated_art(product):
-                        photos.attach_photo(product, item["photo_type"], manifest)
-                        product.save(
-                            update_fields=[
-                                "image",
-                                "image_credit",
-                                "image_source_url",
-                                "updated_at",
-                            ]
-                        )
-                        updated += 1
-            self.stdout.write(f"  processed {min(start + BATCH, len(wanted))}/{len(wanted)}")
-
+        result = catalog_seed.ensure_catalog(options["count"], progress=progress)
         self.stdout.write(
             self.style.SUCCESS(
-                f"Done: {created} products created, {updated} existing products got a real "
-                f"photo, {Product.objects.count()} products in total."
+                f"Done: {result.created} products created, {result.updated_photos} existing "
+                f"products got a real photo, {result.total} products in total."
             )
         )

@@ -32,13 +32,15 @@ source .venv/bin/activate
 pip install -r requirements.txt
 
 cp .env.example .env          # DJANGO_DEBUG=1 for local development
-python manage.py migrate
-python manage.py seed_demo    # sample catalogue + demo_admin / demo_customer (prints random passwords)
-python manage.py seed_catalog # 1200 products in AFN, each with a real photo (seconds, idempotent)
+python manage.py migrate      # also seeds ~100 active catalogue products (idempotent)
+python manage.py seed_demo    # optional: demo_admin / demo_customer (prints random passwords)
+python manage.py seed_catalog # optional: enlarge to 1200 products with photos (idempotent)
 python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000/. Storefront at `/`, administrator dashboard at `/manage/`, Django Admin at `/admin/`.
+Open http://127.0.0.1:8000/. Storefront at `/`, products at `/products/`, administrator dashboard at `/manage/`, Django Admin at `/admin/`.
+
+`migrate` runs an idempotent default catalogue seed (`SEED_DEFAULT_PRODUCT_COUNT`, default 100): existing SKUs are never deleted or overwritten (price/stock/name stay as the administrator left them). Set `SEED_DEFAULT_PRODUCTS_ON_MIGRATE=0` to disable. Re-run or enlarge anytime with `python manage.py seed_catalog --count N`.
 
 To create your own administrator: `python manage.py createsuperuser`.
 Staff who are not superusers must be added to the **Administrators** group (created by `migrate`).
@@ -112,7 +114,7 @@ full test suite passes on MySQL 8.4, MariaDB 10.11 and 11.8, and SQLite. To back
 | Task | Command |
 | --- | --- |
 | Run dev server | `python manage.py runserver` |
-| Apply migrations | `python manage.py migrate` |
+| Apply migrations (also seeds default catalogue) | `python manage.py migrate` |
 | Create migrations after model changes | `python manage.py makemigrations` |
 | Run all tests | `python manage.py test` |
 | Run one app / one module | `python manage.py test orders` / `python manage.py test orders.tests.test_fsm` |
@@ -224,7 +226,7 @@ cancelling an unpaid order never does.
 config/      settings (env-driven), urls
 core/        permissions helper, pagination, context processor, template filters, test runner/utils
 accounts/    Profile, registration/login/profile views, Administrators group
-products/    Category, Product, storefront views, filters, dashboard forms, seed_demo / seed_catalog / fetch_product_photos commands, photo helpers
+products/    Category, Product, storefront views, filters, dashboard forms, catalog_seed (migrate auto-seed), seed_demo / seed_catalog / fetch_product_photos commands, photo helpers
 cart/        persistent Cart/CartItem, cart services (advisory stock checks)
 orders/      Order, OrderItem, OrderStatusHistory, RejectedTransition, fsm.py, services.py (checkout, FSM, cancel)
 payments/    Payment, Refund, gateway abstraction (simulated), services.py
